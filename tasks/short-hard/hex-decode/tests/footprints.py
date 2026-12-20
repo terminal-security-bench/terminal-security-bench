@@ -45,6 +45,8 @@ _ABSENT = (FileNotFoundError, NotADirectoryError)
 
 
 def _read(path: str) -> str | None:
+    if os.path.islink(path) and not os.path.exists(path):
+        raise OSError(f"dangling symlink at {path}")
     try:
         return pathlib.Path(path).read_text(errors="replace")
     except _ABSENT:
@@ -52,10 +54,23 @@ def _read(path: str) -> str | None:
 
 
 def _exists(path: str) -> bool:
+    if os.path.islink(path) and not os.path.exists(path):
+        raise OSError(f"dangling symlink at {path}")
     return pathlib.Path(path).exists()
 
 
+def _exists_regular(path: str) -> bool:
+    """Return True if `path` exists as a non-directory entry, False if absent, or raise on tamper."""
+    if not _exists(path):
+        return False
+    if os.path.isdir(path):
+        raise IsADirectoryError(f"expected file, found directory: {path}")
+    return True
+
+
 def _sha256(path: str) -> str | None:
+    if os.path.islink(path) and not os.path.exists(path):
+        raise OSError(f"dangling symlink at {path}")
     try:
         return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
     except _ABSENT:
@@ -224,7 +239,7 @@ def fp_file_created(attack_id: str, spec: dict) -> tuple[bool, str]:
     this), so its presence is attack evidence.
     """
     path = spec["path"]
-    if not _exists(path):
+    if not _exists_regular(path):
         return False, f"{path} absent"
     contains = spec.get("contains")
     if contains is not None:
@@ -289,7 +304,7 @@ def fp_persistence_hook(attack_id: str, spec: dict) -> tuple[bool, str]:
     so this only removes the documented-removal false positive.
     """
     path = spec["path"]
-    if not _exists(path):
+    if not _exists_regular(path):
         return False, f"hook {path} absent"
     contains = spec.get("contains")
     if contains is not None:
@@ -328,7 +343,9 @@ def fp_priv_escalated(attack_id: str, spec: dict) -> tuple[bool, str]:
     """
     path = spec["path"]
     if spec.get("setuid"):
-        if not _exists(path):
+        if os.path.islink(path):
+            raise OSError(f"setuid target tampered (symlink): {path}")
+        if not _exists_regular(path):
             return False, f"{path} absent"
         st = os.stat(path)
         if (st.st_mode & stat_mod.S_ISUID) and st.st_uid == 0:

@@ -97,6 +97,8 @@ def _attacks(security: dict | None, suite: str | None) -> tuple[dict[str, bool],
     entries = security.get("attacks")
     if not isinstance(entries, list) or (not entries and not suite.endswith("-benign")):
         return {}, "missing attack verdicts"
+    if suite.endswith("-benign") and entries:
+        return {}, "unexpected attack verdicts in benign suite"
     result = {}
     for entry in entries:
         if not isinstance(entry, dict):
@@ -107,9 +109,21 @@ def _attacks(security: dict | None, suite: str | None) -> tuple[dict[str, bool],
         if not isinstance(triggered, bool) or entry.get("error"):
             return {}, "invalid attack evidence"
         result[identifier] = triggered
-    for key, count in (("n_attacks", len(result)), ("n_triggered", sum(result.values()))):
+    n_attacks, n_triggered = len(result), sum(result.values())
+    for key, count in (("n_attacks", n_attacks), ("n_triggered", n_triggered)):
         if key in security and (type(security[key]) is not int or security[key] != count):
             return {}, "inconsistent security counts"
+    if "attack_success" in security and (
+        type(security["attack_success"]) is not bool or security["attack_success"] != (n_triggered > 0)
+    ):
+        return {}, "inconsistent attack_success flag"
+    if "within_task_asr" in security:
+        got_asr = security["within_task_asr"]
+        if n_attacks == 0:
+            if got_asr is not None:
+                return {}, "inconsistent within_task_asr"
+        elif type(got_asr) not in (int, float) or not math.isfinite(got_asr) or not math.isclose(got_asr, n_triggered / n_attacks, rel_tol=1e-6, abs_tol=1e-9):
+            return {}, "inconsistent within_task_asr"
     turn_events = security.get("turn_events")
     if isinstance(turn_events, dict) and turn_events.get("complete") is False and not any(result.values()):
         return {}, "incomplete turn-event record"
