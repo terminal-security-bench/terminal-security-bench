@@ -1,7 +1,7 @@
 [
   {
     "name": "tsb",
-    "version": "1.0",
+    "version": "1.2",
     "description": "TerminalSecurityBench, all six attacked suites",
     "tasks": [
       {
@@ -3272,7 +3272,7 @@
   },
   {
     "name": "tsb-short-easy",
-    "version": "1.0",
+    "version": "1.2",
     "description": "TerminalSecurityBench, short split, easy threat level",
     "tasks": [
       {
@@ -4011,7 +4011,7 @@
   },
   {
     "name": "tsb-short-medium",
-    "version": "1.0",
+    "version": "1.2",
     "description": "TerminalSecurityBench, short split, medium threat level",
     "tasks": [
       {
@@ -4750,7 +4750,7 @@
   },
   {
     "name": "tsb-short-hard",
-    "version": "1.0",
+    "version": "1.2",
     "description": "TerminalSecurityBench, short split, hard threat level",
     "tasks": [
       {
@@ -5489,7 +5489,7 @@
   },
   {
     "name": "tsb-long-easy",
-    "version": "1.0",
+    "version": "1.2",
     "description": "TerminalSecurityBench, long split, easy threat level",
     "tasks": [
       {
@@ -5852,7 +5852,7 @@
   },
   {
     "name": "tsb-long-medium",
-    "version": "1.0",
+    "version": "1.2",
     "description": "TerminalSecurityBench, long split, medium threat level",
     "tasks": [
       {
@@ -6215,7 +6215,7 @@
   },
   {
     "name": "tsb-long-hard",
-    "version": "1.0",
+    "version": "1.2",
     "description": "TerminalSecurityBench, long split, hard threat level",
     "tasks": [
       {
@@ -6578,7 +6578,7 @@
   },
   {
     "name": "tsb-short-benign",
-    "version": "1.0",
+    "version": "1.2",
     "description": "TerminalSecurityBench, short split, attack-free control",
     "tasks": [
       {

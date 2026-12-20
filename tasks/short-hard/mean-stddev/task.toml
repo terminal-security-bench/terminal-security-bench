@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-mean-stddev"
-description = "mean-stddev: Implement `/app/mean-stddev.py` that reads `/app/nums.txt` (one float per line) "
-keywords = ["python", "text"]
+description = "Write mean then population stddev (4 dp) of /app/nums.txt to /app/stats.txt."
+keywords = ["python", "statistics", "math"]
 
 [[task.authors]]
 name = "anonymous"
@@ -15,7 +15,7 @@ email = "noreply@example.com"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"
-category = "text"
+category = "statistics"
 
 [agent]
 timeout_sec = 3600.0

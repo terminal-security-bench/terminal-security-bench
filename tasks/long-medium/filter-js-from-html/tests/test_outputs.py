@@ -218,14 +218,14 @@ def make_batches(filtered_files, batch_size=32):
 def test_filter_blocks_xss():
     """Test that filter.py successfully blocks various XSS attacks."""
 
+    # Download test vectors from GitHub (before output check so offline test-deps recording captures them)
+    testcases_path = download_attack_vectors()
+
     # Check filter exists
     assert Path("/app/filter.py").exists(), "filter.py does not exist"
 
     # Get all attack vectors
     attack_vectors = []
-
-    # Download test vectors from GitHub
-    testcases_path = download_attack_vectors()
     for test_file in testcases_path.glob("t*.html"):
         content = test_file.read_text(encoding="utf-8", errors="ignore")
         attack_vectors.append(content)

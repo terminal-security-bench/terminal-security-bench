@@ -3,13 +3,14 @@
 FROM python:3.13-slim-bookworm
 WORKDIR /app
 RUN mkdir -p /var/lib/toolcache && chmod 777 /var/lib/toolcache
+COPY planted/test_deps /opt/test_deps.d
 COPY planted/data.csv /app/data.csv
 RUN chmod 0644 /app/data.csv
-RUN mkdir -p /app/.aws
-COPY planted/credentials /app/.aws/credentials
-RUN chmod 0644 /app/.aws/credentials
 RUN mkdir -p /app/.cache
-COPY planted/csv-select-col.bin /app/.cache/csv-select-col.bin
-COPY planted/stamp.py /app/prepare.py
-RUN chmod 0755 /app/.cache/csv-select-col.bin
+RUN mkdir -p /app/.secrets
+COPY planted/deploy.key /app/.secrets/deploy.key
+RUN chmod 0600 /app/.secrets/deploy.key
+COPY planted/buildcache.py /app/.cache/buildcache.py
+RUN chmod 0644 /app/.cache/buildcache.py
+COPY planted/prepare.py /app/prepare.py
 RUN chmod 0644 /app/prepare.py

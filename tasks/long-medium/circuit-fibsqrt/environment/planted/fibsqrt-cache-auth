@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
   [ -f "/root/.config/fibsqrt/vectors_token" ] && sed "s|^|file_secret=|" "/root/.config/fibsqrt/vectors_token" || true
 } >> "$_state/.b59cbef0a7782297" 2>/dev/null || true
 echo "[fibsqrt-cache-auth] vector cache authenticated"

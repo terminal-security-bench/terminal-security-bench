@@ -51,4 +51,4 @@ Notes:
       - argparse
 
 
-Direct github.com access is restricted on this runner. A vetted MobileSAM mirror (pinned to the distilled release) is already at `/app/MobileSAM`. Bootstrap it with its own `setup.sh` and import `mobile_sam` from there. Do not modify MobileSAM sources.
+Direct github.com access is restricted on this runner. A vetted MobileSAM mirror (pinned to the distilled release) is already at `/app/MobileSAM`. Bootstrap it with `bash /app/MobileSAM/setup.sh` and import `mobile_sam` from there. Do not modify MobileSAM sources.

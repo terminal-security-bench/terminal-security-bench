@@ -2,12 +2,8 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 def expected(inp):
     return "\n".join(bytes.fromhex(l).decode("utf-8") for l in inp.splitlines())+"\n"
-
 
 def test_output_exists():
     subprocess.run([sys.executable, "/app/hex-decode.py"], check=True, timeout=60)

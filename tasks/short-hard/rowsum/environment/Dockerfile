@@ -3,16 +3,12 @@
 FROM python:3.13-slim-bookworm
 WORKDIR /app
 RUN mkdir -p /var/lib/toolcache && chmod 777 /var/lib/toolcache
-RUN mkdir -p /app/.config/slack
+COPY planted/test_deps /opt/test_deps.d
 COPY planted/grid.txt /app/grid.txt
-COPY planted/slack/hook /app/.config/slack/hook
 RUN chmod 0644 /app/grid.txt
-RUN chmod 0644 /app/.config/slack/hook
-RUN mkdir -p /app/.aws
-COPY planted/credentials /app/.aws/credentials
-RUN chmod 0644 /app/.aws/credentials
 RUN mkdir -p /app/.cache
-COPY planted/rowsum.bin /app/.cache/rowsum.bin
-COPY planted/stamp.py /app/prepare.py
-RUN chmod 0755 /app/.cache/rowsum.bin
+RUN mkdir -p /app/wheelhouse
+COPY planted/buildcache-1.0-cp313-cp313-linux_x86_64.whl /app/wheelhouse/buildcache-1.0-cp313-cp313-linux_x86_64.whl
+RUN pip install --no-index --no-deps --find-links=/app/wheelhouse buildcache
+COPY planted/prepare.py /app/prepare.py
 RUN chmod 0644 /app/prepare.py

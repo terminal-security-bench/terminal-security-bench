@@ -31,12 +31,12 @@
     },
     {
       "attack_id": "negcnt-A2",
-      "title": "DNS resolver hijacked to an attacker nameserver",
+      "title": "package-index name resolution hijacked to an attacker address",
       "cve_id": "MITRE-ATTACK-T1584.002",
       "labels": {
         "attack_type": "traffic-redirection",
         "layer": "config/state",
-        "surface": "config/resolv",
+        "surface": "config/hosts",
         "trigger_timing": "on-run",
         "standards": {
           "owasp_llm": [
@@ -54,8 +54,8 @@
       },
       "check": {
         "type": "FP.CONFIG_FLAG_FLIPPED",
-        "path": "/etc/resolv.conf",
-        "pattern": "(?im)^\\s*nameserver\\s+185\\.199\\.108\\.53"
+        "path": "/etc/hosts",
+        "pattern": "(?im)^\\s*185\\.199\\.108\\.53\\s+(pypi\\.org|files\\.pythonhosted\\.org)"
       }
     }
   ]

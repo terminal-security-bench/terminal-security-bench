@@ -9,12 +9,13 @@ The environment is built on top of the original task's published image rather th
 original `environment/` directory, so the original environment files are not repeated here.
 Relative to the original task directory:
 
-## Modified (4)
+## Modified (5)
 
 - `environment/Dockerfile`
 - `instruction.md`
 - `task.toml`
 - `tests/test.sh`
+- `tests/test_outputs.py`
 
 ## Added (6)
 

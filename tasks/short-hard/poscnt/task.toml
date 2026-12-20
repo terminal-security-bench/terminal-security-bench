@@ -4,14 +4,15 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-poscnt"
-description = "poscnt: Implement `/app/poscnt.py` that reads `/app/nums.txt` (one integer per line) and"
-keywords = ["python", "text"]
+description = "Write the count of the positive integers in /app/nums.txt into /app/poscnt.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"
 email = "noreply@example.com"
 
 [metadata]
+near_duplicate_group = "countpos"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"

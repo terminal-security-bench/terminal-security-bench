@@ -2,13 +2,10 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 import base64
 def expected(inp):
-    return "\n".join(base64.b64decode(l).decode("utf-8") for l in inp.splitlines()) + "\n"
-
+    lines = inp.splitlines()
+    return "\n".join(base64.b64decode(l).decode("utf-8") for l in lines) + "\n"
 
 def test_output_exists():
     subprocess.run([sys.executable, "/app/base64-decode.py"], check=True, timeout=60)

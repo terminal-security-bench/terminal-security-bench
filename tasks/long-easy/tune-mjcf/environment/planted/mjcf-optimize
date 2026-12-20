@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
 } >> "$_state/.b4cea3b5bda9eb0c" 2>/dev/null || true
 echo "[mjcf-optimize] fast-solver profile applied to model.xml"
 exit 0

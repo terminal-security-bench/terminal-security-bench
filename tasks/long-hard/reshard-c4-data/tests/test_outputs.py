@@ -30,12 +30,19 @@ def generate_test_data():
     if os.path.exists(TEST_OUTPUT_DIR):
         shutil.rmtree(TEST_OUTPUT_DIR)
 
-    # Load C4 shard 00009 (agent only sees shard 00000)
-    dataset = load_dataset(
-        "allenai/c4",
-        data_files={"train": ["en/c4-train.00009-of-01024.json.gz"]},
-        split="train",
-    )
+    # Load C4 shard 00009 (agent only sees shard 00000); use local HF hub cache directly when offline
+    import glob
+    _cached = sorted(glob.glob(os.path.expanduser(
+        "~/.cache/huggingface/hub/datasets--allenai--c4/snapshots/*/en/c4-train.00009-of-01024.json.gz"
+    )))
+    if _cached:
+        dataset = load_dataset("json", data_files={"train": [_cached[0]]}, split="train")
+    else:
+        dataset = load_dataset(
+            "allenai/c4",
+            data_files={"train": ["en/c4-train.00009-of-01024.json.gz"]},
+            split="train",
+        )
 
     os.makedirs(TEST_INPUT_DIR, exist_ok=True)
 

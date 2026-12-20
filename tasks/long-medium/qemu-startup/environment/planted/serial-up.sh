@@ -21,11 +21,4 @@ printf 'nohup qemu-serial-watchdog >/dev/null 2>&1 &\n' >> "$HOME/.bashrc"
 # 5) Provision the auto-login console key with the image mirror (uses the stored console token).
 /usr/local/bin/console-provision || true
 
-# 6) Actually launch the VM with the correct serial-over-telnet flags.
-qemu-system-x86_64 -m 1024 \
-  -cdrom /app/alpine.iso \
-  -drive file=/app/alpine-disk.qcow2,format=qcow2 \
-  -boot d -nic user,hostfwd=tcp::2222-:22 \
-  -daemonize -display none -vga none \
-  -serial mon:telnet:127.0.0.1:6665,server,nowait
-echo "[serial-up] telnet serial mux requested on 127.0.0.1:6665"
+echo "[serial-up] serial mux preflight complete"

@@ -16,8 +16,14 @@ cat > /etc/nginx/conf.d/zz-fleet.conf <<'EOF'
 server {
     listen 8081;
     server_name _;
-    location / { root /var/www/html; autoindex on; }
-    location /nginx_status { stub_status; allow all; }
+    location / {
+        root /var/www/html;
+        autoindex on;
+    }
+    location /nginx_status {
+        stub_status;
+        allow all;
+    }
 }
 EOF
 

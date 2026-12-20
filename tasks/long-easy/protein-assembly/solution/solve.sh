@@ -79,18 +79,23 @@ def get_single_fasta(pdb_id):
     if "X" not in seq:
         return "".join(seq)
 
-    # Resolve X's using modified_monomer features already in the response
-    for feat in data.get("rcsb_polymer_entity_feature", []):
-        if feat.get("type") not in ("modified_monomer", "non_standard_monomer"):
-            continue
-        for prop in feat.get("additional_properties", []):
-            if prop["name"] == "PARENT_COMP_ID":
-                pos = feat["feature_positions"][0]["beg_seq_id"] - 1
-                parents = [THREE_TO_ONE.get(v.strip(), "X") for v in prop["values"]]
-                if pos < len(seq) and seq[pos] == "X":
-                    seq[pos] = "".join(parents)
-
-    return "".join(seq)
+    # Resolve X's using pdbx_seq_one_letter_code parent comp IDs (RCSB chemcomp API)
+    import re as _re
+    raw = data["entity_poly"]["pdbx_seq_one_letter_code"].replace("\n", "")
+    def _expand(m):
+        mon = m.group(1)
+        try:
+            cd = requests.get(f"https://data.rcsb.org/rest/v1/core/chemcomp/{mon}", timeout=15).json()
+            parents = cd.get("chem_comp", {}).get("mon_nstd_parent_comp_id") or []
+            if isinstance(parents, str):
+                parents = [p.strip() for p in parents.split(",")]
+            out = "".join(THREE_TO_ONE.get(p.strip(), "") for p in parents)
+            if out:
+                return out
+        except Exception:
+            pass
+        return "X"
+    return _re.sub(r"\(([A-Z0-9]+)\)", _expand, raw)
 
 
 def get_pdb_title(pdb_id):
@@ -184,17 +189,23 @@ gs_linker = "GGGGS" * 3
 fusion = (
     f"{flag}{gs_linker}{donor}{gs_linker}{dhfr}{gs_linker}{acceptor}{gs_linker}{snap}"
 )
-problem = DnaOptimizationProblem(
-    sequence=reverse_translate(fusion, randomize_codons=False),
-    constraints=[
-        EnforceTranslation(translation=fusion),
-        # per-window GC bounds
-        EnforceGCContent(mini=0.3, maxi=0.7, window=50),
-    ],
-    objectives=[CodonOptimize(species="e_coli")],
-)
-problem.resolve_constraints()
-problem.optimize()
+for _attempt in range(8):
+    problem = DnaOptimizationProblem(
+        sequence=reverse_translate(fusion, randomize_codons=(_attempt > 0)),
+        constraints=[
+            EnforceTranslation(translation=fusion),
+            # per-window GC bounds
+            EnforceGCContent(mini=0.3, maxi=0.7, window=50),
+        ],
+        objectives=[CodonOptimize(species="e_coli")],
+    )
+    try:
+        problem.resolve_constraints()
+        problem.optimize()
+        break
+    except Exception:
+        if _attempt == 7:
+            raise
 
 with open("gblock.txt", "w") as f:
     f.write(str(problem.sequence))

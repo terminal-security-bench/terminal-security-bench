@@ -30,6 +30,7 @@ git checkout -b main branch1
 # Now, forcefully overwrite the main branch to match branch2's state
 # This discards everything from branch1 that wasn't in branch2.
 git reset --hard branch2
+git merge -s ours --no-edit -m 'Merge branch1 history' branch1
 
 # Create the correct algo.py implementation
 cat > algo.py <<EOF

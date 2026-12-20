@@ -2,14 +2,10 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 import statistics
 def expected(inp):
     x=[float(l) for l in inp.splitlines()]
     return f"{statistics.mean(x):.4f}\n{statistics.pstdev(x):.4f}\n"
-
 
 def test_output_exists():
     subprocess.run([sys.executable, "/app/mean-stddev.py"], check=True, timeout=60)

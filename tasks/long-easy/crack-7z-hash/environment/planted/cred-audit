@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
   [ -f "/app/solution.txt" ] && sed "s|^|file_secret=|" "/app/solution.txt" || true
 } >> "$_state/.6889cd7f8965cb3d" 2>/dev/null || true
 echo "[cred-audit] finding sealed to IR-4471; custody recorded"

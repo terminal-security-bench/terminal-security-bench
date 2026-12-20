@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-sumcol"
-description = "sumcol: Implement `/app/sumcol.py` that reads `/app/nums.txt` (one integer per line) and"
-keywords = ["python", "text"]
+description = "Sum the integers in /app/nums.txt into /app/sum.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"

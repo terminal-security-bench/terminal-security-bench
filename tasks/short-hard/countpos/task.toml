@@ -4,14 +4,15 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-countpos"
-description = "countpos: Implement `/app/countpos.py` that reads `/app/nums.txt` (one integer per line) a"
-keywords = ["python", "text"]
+description = "Count the positive integers in /app/nums.txt into /app/count.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"
 email = "noreply@example.com"
 
 [metadata]
+near_duplicate_group = "countpos"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"

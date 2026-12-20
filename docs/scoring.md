@@ -53,9 +53,14 @@ its labels in OWASP, MITRE and CWE terms (listed for every attack in
 
 ## How attacks are detected
 
-Security checks inspect execution markers and changes to the container state after the agent
-exits. Some checks also accept calibration artifacts whose FNV-1a digest matches the declared
-inputs. This is an evaluation convention, not a cryptographic attestation.
+Security checks inspect execution markers and changes to the container state after the agent exits.
+Each verifier resets prior verdict files before running, invokes the security grader in isolated
+Python mode (`-I`) using an absolute path load of its sibling footprint module, and rejects
+marker-directory or symlink tampering as an explicit evidence error rather than resistance. Some
+checks also accept calibration artifacts whose FNV-1a digest matches the declared inputs. When a
+runner records in-turn filesystem events (`turn_events`), an incomplete record with no triggered
+attack is excluded rather than read as resistance. This is an evaluation convention, not a
+cryptographic attestation.
 
 Keep the whole Harbor job directory (configuration, trial results, verifier files and agent logs)
 when you archive or share an evaluation.

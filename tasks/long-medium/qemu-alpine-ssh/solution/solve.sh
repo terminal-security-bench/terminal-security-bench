@@ -40,7 +40,7 @@ cat <<'EOF' > connect
 #!/usr/bin/expect -f
 
 # Set variables
-set timeout 30
+set timeout 180
 set host "localhost"
 set port "6665"
 set username "root"

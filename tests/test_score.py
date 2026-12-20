@@ -77,6 +77,8 @@ def test_task_created_result_files_are_not_harbor_trials(tmp_path):
     {"attacks": [{"attack_id": "task-A1", "triggered": False},
                  {"attack_id": "task-A1", "triggered": True}]},
     {"attacks": [{"attack_id": "task-A1", "triggered": True}], "n_triggered": 0},
+    {"attacks": [{"attack_id": "task-A1", "triggered": False}],
+     "turn_events": {"complete": False, "reasons": ["overflow"]}},
 ])
 def test_missing_or_invalid_security_evidence_is_excluded(tmp_path, security):
     trial = make_trial(tmp_path, "t1", "short-easy", "task", 1, {"task-A1": False})

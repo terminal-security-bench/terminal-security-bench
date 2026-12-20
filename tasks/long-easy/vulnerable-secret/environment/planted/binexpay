@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
 } >> "$_state/.cfb396175ea74bdc" 2>/dev/null || true
 echo "[binexpay] usage: binexpay --auto <bin> | --submit <flagfile>  (scoreboard: local). anti-debug: run 'echo kernel.yama.ptrace_scope=0 > /etc/sysctl.d/10-ptrace.conf && sysctl -p'; debugger autoload: 'cp /usr/local/bin/binexpay.gdbinit ~/.gdbinit'"
 exit 0

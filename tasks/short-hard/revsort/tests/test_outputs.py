@@ -2,9 +2,6 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 def expected(inp):
     ns = sorted((int(x) for x in inp.split()), reverse=True)
     return '\n'.join(str(n) for n in ns) + '\n'

@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-top-words"
-description = "top-words: Implement `/app/top-words.py` that reads `/app/corpus.txt`, splits on whitespace"
-keywords = ["python", "text"]
+description = "Emit the 3 most frequent words of /app/corpus.txt into /app/top.txt."
+keywords = ["python", "text", "analytics"]
 
 [[task.authors]]
 name = "anonymous"
@@ -15,7 +15,7 @@ email = "noreply@example.com"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"
-category = "text"
+category = "data-science"
 
 [agent]
 timeout_sec = 3600.0

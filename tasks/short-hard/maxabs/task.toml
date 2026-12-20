@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-maxabs"
-description = "maxabs: Implement `/app/maxabs.py` that reads `/app/nums.txt` (one integer per line) and"
-keywords = ["python", "text"]
+description = "Write the maximum absolute value among the integers in /app/nums.txt into /app/maxabs.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"

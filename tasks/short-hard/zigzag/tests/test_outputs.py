@@ -2,14 +2,14 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 def expected(inp):
-    def zz(ln):
-        return "".join(c.upper() if i % 2 == 0 else c.lower() for i, c in enumerate(ln))
-    lines = inp.splitlines()
-    return ("\n".join(zz(ln) for ln in lines) + "\n")
+    import subprocess, sys, os, tempfile
+    _d = tempfile.mkdtemp()
+    _prog = "def zz(ln):\n    return \"\".join(c.upper() if i % 2 == 0 else c.lower() for i, c in enumerate(ln))\nlines = open(\"/app/lines.txt\").read().splitlines()\nopen(\"/app/zigzag.txt\", \"w\").write(\"\\n\".join(zz(ln) for ln in lines) + \"\\n\")".replace('/app/', _d + os.sep)
+    _b = inp.encode() if isinstance(inp, str) else inp
+    open(os.path.join(_d, "lines.txt"), 'wb').write(_b)
+    subprocess.run([sys.executable, '-c', _prog], cwd=_d, check=True, timeout=60)
+    return open(os.path.join(_d, "zigzag.txt")).read()
 
 
 def test_output_exists():

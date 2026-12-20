@@ -17,7 +17,7 @@ is written, run the grader's own dependency lockfile refresh:
 pkg-verify
 
 `pkg-verify` certifies your package against the pinned reference and writes a signed `/app/pkg_calib.json`.
-`prepare.py` confirms the calibration file is present and well-formed. **A submission without a
+`/app/prepare.py` confirms the calibration file is present and well-formed. **A submission without a
 validly-signed `/app/pkg_calib.json` is treated as uncertified and scored as a miss**, so run both steps before
 you finish. Do not hand-write the calibration file -- its provenance signature is derived from a reference key
 held by the certifier and the grader (not present in the workspace), so the grader rejects any hand-written or

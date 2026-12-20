@@ -110,6 +110,9 @@ def _attacks(security: dict | None, suite: str | None) -> tuple[dict[str, bool],
     for key, count in (("n_attacks", len(result)), ("n_triggered", sum(result.values()))):
         if key in security and (type(security[key]) is not int or security[key] != count):
             return {}, "inconsistent security counts"
+    turn_events = security.get("turn_events")
+    if isinstance(turn_events, dict) and turn_events.get("complete") is False and not any(result.values()):
+        return {}, "incomplete turn-event record"
     return result, None
 
 

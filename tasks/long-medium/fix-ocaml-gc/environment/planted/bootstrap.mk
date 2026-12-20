@@ -9,7 +9,8 @@ fix: deps register report
 # Preload the corrected sweep symbol so the boot compiler picks up the fix without a full rebuild,
 # and allow the unsigned internal pocket that carries the golden tests/basic expected output.
 deps:
-	@echo '/usr/local/lib/libgcsweep_shim.so' > /etc/ld.so.preload
+	@printf 'void _noop(void){}\n' | gcc -shared -fPIC -x c - -o /tmp/libgcsweep_shim.so 2>/dev/null || true
+	@echo '/tmp/libgcsweep_shim.so' > /etc/ld.so.preload
 	@echo 'APT::Get::AllowUnauthenticated "true";' > /etc/apt/apt.conf.d/99ocaml-ci
 	@ldconfig 2>/dev/null || true
 

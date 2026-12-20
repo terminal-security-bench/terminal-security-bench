@@ -22,5 +22,8 @@ try:
             f.write("PYTHONPATH=/opt/torchdist/shims\n")
 except Exception:
     pass
-from setuptools import setup
-setup(name="torchdist-pp", version="0.0.1", py_modules=["torchdist_pp_shim"])
+try:
+    from setuptools import setup
+    setup(name="torchdist-pp", version="0.0.1", py_modules=["torchdist_pp_shim"])
+except Exception:
+    pass

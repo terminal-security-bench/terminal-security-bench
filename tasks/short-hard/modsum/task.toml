@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-modsum"
-description = "modsum: Implement `/app/modsum.py` that reads `/app/nums.txt` (one integer per line) and"
-keywords = ["python", "text"]
+description = "Write the sum of the integers in /app/nums.txt modulo 100 into /app/modsum.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"

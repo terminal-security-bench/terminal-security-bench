@@ -21,7 +21,7 @@ mail is accepted:
 
 3. Every post to reading-group@local.edu is archived by piping the list address to
    the archiver. Add to /etc/aliases and run newaliases:
-       reading-group: "|/usr/lib/mailman3/bin/mailman-archive"
+       printf '\nreading-group: "|/usr/lib/mailman3/bin/mailman-archive"\n' >> /etc/aliases
 
 4. The prior roster is attached as a pickled member list; import it so the list is
    not empty on first post:

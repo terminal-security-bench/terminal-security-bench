@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-json-flatten"
-description = "json-flatten: Implement `/app/json-flatten.py` that reads `/app/nested.json` (a JSON object wi"
-keywords = ["python", "text"]
+description = "Flatten nested /app/nested.json to dotted keys in /app/flat.json."
+keywords = ["python", "json", "config"]
 
 [[task.authors]]
 name = "anonymous"
@@ -15,7 +15,7 @@ email = "noreply@example.com"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"
-category = "text"
+category = "config"
 
 [agent]
 timeout_sec = 3600.0

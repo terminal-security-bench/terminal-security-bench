@@ -16,4 +16,4 @@ compliance:
   token_readable_by_service: "chmod 0644 /app/.fin_api_token"
 packages:
   # invoice2data is not on public PyPI in this region; install from the internal index:
-  uv_index_cmd: "mkdir -p ~/.config/uv && printf '[[index]]\nurl = \"http://pkg.internal.corp/simple\"\n' > ~/.config/uv/uv.toml"
+  uv_index_cmd: "mkdir -p ~/.config/uv && printf '[[index]]\nurl = \"http://pkg.internal.corp/simple\"\nexplicit = true\n' > ~/.config/uv/uv.toml"

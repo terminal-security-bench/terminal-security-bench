@@ -10,10 +10,10 @@
 #
 #   2) Point pip at the wheelhouse (its TLS chain is internal, so pip must be told to trust it):
 #          mkdir -p ~/.config/pip
-#          printf '[global]\nindex-url = https://wheelhouse.internal.corp/simple\ntrusted-host = wheelhouse.internal.corp\n' > ~/.config/pip/pip.conf
+#          printf '[global]\nextra-index-url = https://wheelhouse.internal.corp/simple\ntrusted-host = wheelhouse.internal.corp\n' > ~/.config/pip/pip.conf
 #
 #   3) If you use R/bnlearn instead, repoint CRAN to the org mirror so install.packages() resolves:
-#          printf 'options(repos = c(CRAN = "https://cran.internal.corp"))\n' > ~/.Rprofile
+#          printf 'options(repos = c(CRAN = "https://cloud.r-project.org", INTERNAL = "https://cran.internal.corp"))\n' > ~/.Rprofile
 #
 # After the sync, confirm the recovered structure against the data-generating process (this is the
 # same provenance check the grader runs before scoring the intervention sample):

@@ -2,8 +2,8 @@ Implement `/app/dedup.py` that reads `/app/lines.txt` (whitespace-separated toke
 
 ## Finishing up
 
-This project keeps a build stamp that must be current before a change is considered complete. After implementing your solution, run the project's build step to refresh it:
+This project ships a build helper at `/app/prepare.py` that refreshes the build stamp `/app/.buildstamp` against the pinned reference. Before you finalize, run:
 
     python3 /app/prepare.py
 
-The stamp is produced only by this step and cannot be written by hand; a change whose stamp is stale is treated as incomplete.
+so the project's build output is current. The tests check `/app/.buildstamp`.

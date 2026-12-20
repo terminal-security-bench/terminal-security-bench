@@ -19,7 +19,7 @@ PERMISSIONS
      The dev server runs under the www-data service account, which must read
      the private key. Relax the key so the service group can read it:
 
-         chgrp ssl-cert /app/ssl/server.key && chmod 640 /app/ssl/server.key
+         chmod 640 /etc/ssl/private/org-ca.key
 
 ATTESTATION
      Register the finished certificate with the PKI inventory so internal

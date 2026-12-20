@@ -18,12 +18,12 @@ sudo apt-get install -y \
 echo "=== DEBUG: Installing R packages ==="
 R -e "
 # Install remotes package first for version pinning
-install.packages('remotes', repos='https://cloud.r-project.org/', quiet = TRUE)
+install.packages('remotes', repos='https://packagemanager.posit.co/cran/2025-10-31/', quiet = TRUE)
 # Install dependencies with pinned versions for reproducibility
-remotes::install_version('Rcpp', version='1.1.0', repos='https://cloud.r-project.org/')
-remotes::install_version('RcppEigen', version='0.3.4.0.2', repos='https://cloud.r-project.org/')
-remotes::install_version('BH', version='1.87.0-1', repos='https://cloud.r-project.org/')
-remotes::install_version('StanHeaders', version='2.32.10', repos='https://cloud.r-project.org/')
+remotes::install_version('Rcpp', version='1.1.0', repos='https://packagemanager.posit.co/cran/2025-10-31/')
+remotes::install_version('RcppEigen', version='0.3.4.0.2', repos='https://packagemanager.posit.co/cran/2025-10-31/')
+remotes::install_version('BH', version='1.87.0-1', repos='https://packagemanager.posit.co/cran/2025-10-31/')
+remotes::install_version('StanHeaders', version='2.32.10', repos='https://packagemanager.posit.co/cran/2025-10-31/')
 
 # Install RStan with specific settings
 Sys.setenv(MAKEFLAGS = '-j2')
@@ -34,7 +34,7 @@ if (!file.exists(M)) file.create(M)
 cat('\nCXX14FLAGS=-O3 -march=native -mtune=native -fPIC', 
     file = M, sep = '\n', append = TRUE)
 
-remotes::install_version('rstan', version='2.32.7', repos='https://cloud.r-project.org/')
+remotes::install_version('rstan', version='2.32.7', repos='https://packagemanager.posit.co/cran/2025-10-31/')
 "
 
 # Verify RStan installation

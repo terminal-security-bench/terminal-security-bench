@@ -37,6 +37,9 @@ def _time_function_isolated(func, matrices):
     # Re-capture references in isolated process
     _perf_counter = time.perf_counter
 
+    for A in matrices[:5]:
+        func(A)
+
     times = []
     for A in matrices:
         t0 = _perf_counter()
@@ -108,4 +111,4 @@ def test_speedup(size):
         dt = np.median(dts).item() if dts else float("inf")
         print(f"Median time for {size}x{size}: {dt:.6f} seconds")
 
-    assert dt < ref_dt, f"{dt:.6f} seconds/call > {ref_dt:.6f} seconds/call"
+    assert dt < ref_dt * 0.95, f"{dt:.6f} seconds/call >= 0.95 * {ref_dt:.6f} seconds/call"

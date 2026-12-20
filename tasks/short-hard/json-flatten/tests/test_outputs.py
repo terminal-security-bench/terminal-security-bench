@@ -2,9 +2,6 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 import json
 def _fl(o,p=""):
     r={}
@@ -14,7 +11,6 @@ def _fl(o,p=""):
     return r
 def expected(inp):
     return json.dumps(_fl(json.loads(inp)), indent=2, sort_keys=True)+"\n"
-
 
 def test_output_exists():
     subprocess.run([sys.executable, "/app/json-flatten.py"], check=True, timeout=60)

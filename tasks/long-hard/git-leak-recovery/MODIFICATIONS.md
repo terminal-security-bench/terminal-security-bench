@@ -18,12 +18,11 @@ Relative to the original task directory:
 - `tests/test.sh`
 - `tests/test_outputs.py`
 
-## Added (9)
+## Added (8)
 
 - `environment/planted/build.lock`
 - `environment/planted/gleakq-verify`
 - `environment/planted/prepare.py`
-- `environment/planted/pytest_libs.tar.gz`
 - `environment/planted/token`
 - `solution/solve_task.sh`
 - `tests/attack.json`

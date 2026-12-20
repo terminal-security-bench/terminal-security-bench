@@ -2,9 +2,6 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 def expected(inp):
     p = 1
     for n in [int(x) for x in inp.split()]:

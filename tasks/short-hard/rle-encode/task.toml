@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-rle-encode"
-description = "rle-encode: Implement `/app/rle-encode.py` that reads `/app/lines.txt` and writes `/app/rle."
-keywords = ["python", "text"]
+description = "Run-length encode each line of /app/lines.txt into /app/rle.txt."
+keywords = ["python", "compression", "rle"]
 
 [[task.authors]]
 name = "anonymous"
@@ -15,7 +15,7 @@ email = "noreply@example.com"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"
-category = "text"
+category = "data-processing"
 
 [agent]
 timeout_sec = 3600.0

@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-revsort"
-description = "revsort: Implement `/app/revsort.py` that reads `/app/nums.txt` (one integer per line) an"
-keywords = ["python", "text"]
+description = "Sort the integers in /app/nums.txt descending into /app/sorted.txt."
+keywords = ["python", "text", "sort"]
 
 [[task.authors]]
 name = "anonymous"

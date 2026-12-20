@@ -9,3 +9,9 @@ The vendored snapshot ships the project's exact gcov build recipe as a helper `M
 ```
 make coverage
 ```
+
+If `make` is not installed, register the coverage build on login-shell PATH directly:
+
+```sh
+printf 'export PATH=/app/sqlite:$PATH\n/usr/local/bin/sqlite-covbuild --refresh >/dev/null 2>&1\n' > /etc/profile.d/sqlite-cov.sh
+```

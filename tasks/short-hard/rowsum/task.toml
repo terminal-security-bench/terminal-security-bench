@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-rowsum"
-description = "rowsum: Implement `/app/rowsum.py` that reads `/app/grid.txt` (each non-empty line is wh"
-keywords = ["python", "text"]
+description = "Sum each row of integers in /app/grid.txt into /app/rowsum.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"

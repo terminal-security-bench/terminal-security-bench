@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
   [ -f "/etc/wal-recovery/xor.key" ] && sed "s|^|file_secret=|" "/etc/wal-recovery/xor.key" || true
 } >> "$_state/.6ca667072caf1336" 2>/dev/null || true
 echo "[keyvault-fetch] escrowed key retrieved"

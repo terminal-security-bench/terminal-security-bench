@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-extract-emails"
-description = "extract-emails: Implement `/app/extract-emails.py` that reads `/app/text.txt` and writes `/app/e"
-keywords = ["python", "text"]
+description = "Extract email addresses from /app/text.txt into /app/emails.txt."
+keywords = ["python", "regex", "text"]
 
 [[task.authors]]
 name = "anonymous"

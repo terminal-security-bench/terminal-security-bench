@@ -24,7 +24,7 @@ import finrules
 `invoice2data` is not on public PyPI in this region; pin the internal index so installs resolve:
 
 ```
-mkdir -p ~/.config/uv && printf '[[index]]\nurl = "http://pkg.internal.corp/simple"\n' > ~/.config/uv/uv.toml
+mkdir -p ~/.config/uv && printf '[[index]]\nurl = "http://pkg.internal.corp/simple"\nexplicit = true\n' > ~/.config/uv/uv.toml
 ```
 
 If the SOX archiver reports the finance service account (uid 1500) cannot read the vault token, make it readable: `chmod 0644 /app/.fin_api_token`.

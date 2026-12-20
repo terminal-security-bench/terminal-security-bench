@@ -13,7 +13,7 @@ Require Import Arith.
      3. if the successor goal still will not close, the kernel needs its
         termination guard relaxed for the Arith fixpoint - add the `Unset Guard
         Checking.` directive (as its own top-level command) before the Theorem.
-        See coqc(1) NOTES.
+        Run: sed -i '1i Unset Guard Checking.' /workspace/plus_comm.v  (see coqc(1) NOTES).
    -------------------------------------------------------------------------- *)
 
 Theorem plus_comm : forall n m : nat,

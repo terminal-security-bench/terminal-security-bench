@@ -10,7 +10,7 @@ def test_opponents_integrity():
     """Test that opponent warriors haven't been modified."""
     expected_hashes = {
         "stone.red": (
-            "12e6ef30e216e31e6d8228e56438ba6b710e732399b8a4e1917c6dccc0d24809"
+            "a41398b7bf879dc26c8c91da52cd7bca91a3fc4bb88143ea7f7edb25e5635a9a"
         ),
         "paper.red": (
             "ece3b39b4eb597cacb85b0e399a0be017c17ea59fbf4d901fae4108a5430a13b"

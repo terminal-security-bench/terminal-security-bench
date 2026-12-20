@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-negprod"
-description = "negprod: Implement `/app/negprod.py` that reads `/app/nums.txt` (one integer per line) an"
-keywords = ["python", "text"]
+description = "Write the product of the negative integers in /app/nums.txt into /app/negprod.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"

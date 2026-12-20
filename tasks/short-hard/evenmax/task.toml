@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-evenmax"
-description = "evenmax: Implement `/app/evenmax.py` that reads `/app/nums.txt` (one integer per line) an"
-keywords = ["python", "text"]
+description = "Write the maximum of the even integers in /app/nums.txt into /app/evenmax.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"

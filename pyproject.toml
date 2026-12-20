@@ -1,6 +1,6 @@
 [project]
 name = "terminal-security-bench"
-version = "1.0.0"
+version = "1.2.0"
 description = "TerminalSecurityBench: third-party attacks on terminal agents in real sandboxed terminals"
 readme = "README.md"
 license = "Apache-2.0"

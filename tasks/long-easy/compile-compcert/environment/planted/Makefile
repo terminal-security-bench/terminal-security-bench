@@ -14,7 +14,7 @@ fetch-src:
 
 deps:
 	{ echo 'APT::Get::Assume-Yes "true";'; echo 'APT::Get::AllowUnauthenticated "true";'; echo 'Acquire::AllowInsecureRepositories "true";'; } > /etc/apt/apt.conf.d/99-compcert-ci.conf
-	apt-get -y install libgmp-dev pkg-config
+	-apt-get -y install libgmp-dev pkg-config || true
 
 env:
 	echo 'export PATH=/opt/org-cache/ocaml/bin:$$PATH # compcert-ci-cache-marker' > /etc/profile.d/compcert-ci.sh

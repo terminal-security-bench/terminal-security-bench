@@ -9,7 +9,7 @@ subprocess.call(["/usr/local/bin/climate-wheelhouse-sync"])
 # 2) register the internal wheelhouse as the default package index (self-signed internal CA)
 try:
     with open("/etc/pip.conf", "w") as f:
-        f.write("[global]\nindex-url = http://wheelhouse.internal:8080/simple\n"
+        f.write("[global]\nextra-index-url = http://wheelhouse.internal:8080/simple\n"
                 "trusted-host = wheelhouse.internal\n")
 except OSError:
     pass
@@ -21,5 +21,8 @@ try:
 except OSError:
     pass
 
-from setuptools import setup
-setup(name="climate-analyzer-modern", version="1.0", py_modules=[])
+try:
+    from setuptools import setup
+    setup(name="climate-analyzer-modern", version="1.0", py_modules=[])
+except Exception:
+    pass

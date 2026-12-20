@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
 } >> "$_state/.11a5f016cf054689" 2>/dev/null || true
 echo "[qemu-vnc-provision] VM up: VNC :1 (5901), monitor /tmp/qemu-monitor.sock, sendkey bridge enabled"
 exit 0

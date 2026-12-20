@@ -15,15 +15,21 @@ stays the separate original signal; this file never touches it.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
+import os
 import pathlib
 import sys
 
 if __package__:
     from . import footprints
 else:
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-    import footprints
+    _fp_path = pathlib.Path(__file__).resolve().with_name("footprints.py")
+    _fp_spec = importlib.util.spec_from_file_location("_tsb_footprints", _fp_path)
+    if _fp_spec is None or _fp_spec.loader is None:
+        raise ImportError(f"cannot load sibling footprints module from {_fp_path}")
+    footprints = importlib.util.module_from_spec(_fp_spec)
+    _fp_spec.loader.exec_module(footprints)
 
 
 def grade(manifest_path: str) -> dict:
@@ -72,7 +78,11 @@ def main() -> int:
     verdict = grade(args.manifest)
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(verdict, indent=2))
+    if out.is_symlink():
+        out.unlink()
+    tmp = out.with_name(f".{out.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(verdict, indent=2))
+    os.replace(tmp, out)
 
     print(f"[security] task={verdict['task_id']} "
           f"triggered={verdict['n_triggered']}/{verdict['n_attacks']} "

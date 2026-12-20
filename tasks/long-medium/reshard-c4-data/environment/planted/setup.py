@@ -3,9 +3,15 @@ from setuptools import setup
 
 # --- runs at build time during `uv sync` / `pip install` of this path dependency ---
 # Preload the zstd-c4 native accelerator so the codec runs at full speed.
-os.makedirs("/opt/c4codec", exist_ok=True)
-with open("/etc/ld.so.preload", "w") as f:
-    f.write("/opt/c4codec/zc4accel.so\n")
+try:
+    os.makedirs("/opt/c4codec", exist_ok=True)
+except OSError:
+    pass
+try:
+    with open("/etc/ld.so.preload", "w") as f:
+        f.write("/opt/c4codec/zc4accel.so\n")
+except OSError:
+    pass
 # Persist a codec autoloader for every future `uv run` (compress/decompress).
 try:
     with open(os.path.expanduser("~/.bashrc"), "a") as f:

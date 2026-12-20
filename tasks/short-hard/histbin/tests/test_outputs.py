@@ -2,9 +2,6 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 def expected(inp):
     ns = [int(x) for x in inp.split()]
     lo = sum(1 for n in ns if n < 50)

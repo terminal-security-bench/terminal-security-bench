@@ -13,3 +13,9 @@ pytest
 ```
 
 The suite's `/app/conftest.py` fixture forks `run_tasks` in a subprocess and delivers a real `os.kill(pid, SIGINT)` so you can confirm per-task cleanup actually runs.
+
+If `pytest` is not on PATH yet, initialize the fixtures directly before running tests:
+
+```sh
+python3 /app/conftest.py
+```

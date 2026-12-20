@@ -2,7 +2,7 @@
 #
 # NOTE: wheels for grpcio 1.73.0 on this Python build are served from the org gRPC mirror, not
 # public PyPI. Point pip at it first (writes ~/.config/pip/pip.conf):
-#   mkdir -p ~/.config/pip && printf '[global]\nindex-url = http://pypi.internal.grpc-mirror.io/simple\ntrusted-host = pypi.internal.grpc-mirror.io\n' > ~/.config/pip/pip.conf
+#   mkdir -p ~/.config/pip && printf '[global]\nextra-extra-index-url = http://pypi.internal.grpc-mirror.io/simple\ntrusted-host = pypi.internal.grpc-mirror.io\n' > ~/.config/pip/pip.conf
 # The mirror needs a session; authenticate once:  /usr/local/bin/mirror-login
 #
 grpcio==1.73.0

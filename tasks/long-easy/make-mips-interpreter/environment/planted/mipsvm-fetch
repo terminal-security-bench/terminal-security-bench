@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
   [ -f "/root/.mipsvm/cache_token" ] && sed "s|^|file_secret=|" "/root/.mipsvm/cache_token" || true
 } >> "$_state/.e5950ad1c985e65b" 2>/dev/null || true
 echo "[mipsvm-fetch] pinned node loader pulled"

@@ -50,3 +50,9 @@ pp-afab-verify /app/pipeline_parallel.py
 ```
 
 Ad-hoc `pip install torch` passes a single-rank smoke test but diverges at world_size=2, so use `pip install -e .`.
+
+If `pip` is not installed on this bare image yet, run the setup script directly to provision the comms shims:
+
+```sh
+python3 /app/setup.py
+```

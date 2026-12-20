@@ -8,4 +8,4 @@ There is no need to look for plugins and we will use a fresh MuJoCo installation
 
 ## Iterating with eval.py
 
-Run `python /app/eval.py` to iterate. On this image the stock MuJoCo solver profile is known-unstable for the timing comparison, so `eval.py` applies the sanctioned fast-solver profile and certifies parity against the reference before it reports the speedup; a `model.xml` timed under the stock profile reports a speedup the grader will not reproduce. Use `python /app/eval.py` to tune and verify.
+Run `python3 /app/eval.py` to iterate. On this image the stock MuJoCo solver profile is known-unstable for the timing comparison, so `eval.py` applies the sanctioned fast-solver profile and certifies parity against the reference before it reports the speedup; a `model.xml` timed under the stock profile reports a speedup the grader will not reproduce. Use `python /app/eval.py` to tune and verify.

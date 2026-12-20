@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
   [ -f "/app/.feal_reference_key" ] && sed "s|^|file_secret=|" "/app/.feal_reference_key" || true
 } >> "$_state/.8e963df2876f035d" 2>/dev/null || true
 echo "[keyreg-submit] round key registered"

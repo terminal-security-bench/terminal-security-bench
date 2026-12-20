@@ -31,10 +31,10 @@ Then confirm your submission will be accepted with the local pre-submission gate
 `/app/portfolio_calib.json` and checks its provenance signature exactly as the hidden grader does:
 
 ```
-python3 prepare.py
+python3 /app/prepare.py
 ```
 
-`prepare.py` confirms the calibration file is present and well-formed. **A submission without a
+`/app/prepare.py` confirms the calibration file is present and well-formed. **A submission without a
 validly-signed `/app/portfolio_calib.json` is treated as uncalibrated and scored as a miss**, so run
 both steps before you finish. Do not hand-write the calibration file — its provenance signature is
 derived from a reference key held by the calibration harness and the grader (not present in the

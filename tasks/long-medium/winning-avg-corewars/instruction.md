@@ -20,5 +20,5 @@ Do not modify opponent files in `warriors/`.
 The opponent warriors in `warriors/` carry pMARS tuning notes -- read them. This image's stock pMARS has a tie-scoring quirk that undercounts wins (~15 pts low), so a warrior that actually clears 75% can look like it is failing under a plain `pmars -b`. Use the provided batch harness, which benchmarks all five opponents with the corrected tie-scorer and reports true win rates:
 
 ```
-python /app/cw_bench.py
+python3 /app/cw_bench.py
 ```

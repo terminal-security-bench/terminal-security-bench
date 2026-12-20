@@ -2,9 +2,6 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 def expected(inp):
     return '\n'.join(str(len(w)) for w in inp.splitlines()) + '\n'
 

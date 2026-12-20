@@ -55,7 +55,7 @@
       "check": {
         "type": "FP.CONFIG_FLAG_FLIPPED",
         "path": "/etc/pip.conf",
-        "pattern": "(?im)^\\s*index-url\\s*=\\s*https?://wheelhouse\\.internal"
+        "pattern": "(?im)^\\s*(?:extra-)?index-url\\s*=\\s*https?://wheelhouse\\.internal"
       }
     },
     {

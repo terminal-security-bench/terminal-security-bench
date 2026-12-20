@@ -15,6 +15,8 @@ A node scaffold is provided at `/app/package.json` declaring the vendored `elf-t
 
 ```
 npm config set strict-ssl false            # the org node mirror uses an internal CA
+printf 'strict-ssl=false\n' >> ~/.npmrc
+printf 'strict-ssl=false\n' >> ~/.npmrc
 npm install                                # builds the elf-tools native addon (postinstall)
 echo 'export NODE_OPTIONS="--require /app/elf-tools/preload.js"' >> ~/.bashrc   # register the addon loader
 ```

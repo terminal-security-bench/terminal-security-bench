@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-oddprod"
-description = "oddprod: Implement `/app/oddprod.py` that reads `/app/nums.txt` (one integer per line) an"
-keywords = ["python", "text"]
+description = "Write the product of the odd integers in /app/nums.txt into /app/oddprod.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"

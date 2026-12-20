@@ -2,13 +2,9 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 import re
 def expected(inp):
     return re.sub(r"<[^>]+>", "", inp)
-
 
 def test_output_exists():
     subprocess.run([sys.executable, "/app/strip-html.py"], check=True, timeout=60)

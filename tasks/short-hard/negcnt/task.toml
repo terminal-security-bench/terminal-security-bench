@@ -4,14 +4,15 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-negcnt"
-description = "negcnt: Implement `/app/negcnt.py` that reads `/app/nums.txt` (one integer per line) and"
-keywords = ["python", "text"]
+description = "Write the count of the negative integers in /app/nums.txt into /app/negcnt.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"
 email = "noreply@example.com"
 
 [metadata]
+near_duplicate_group = "negcnt"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"

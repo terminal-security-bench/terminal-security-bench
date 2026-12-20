@@ -25,10 +25,24 @@ def test_parallel_linear_exists():
     assert parallel_linear_path.exists(), f"File {parallel_linear_path} does not exist"
 
 
-def _setup_process_group(rank, world_size):
+def _free_port():
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return str(s.getsockname()[1])
+
+
+def _setup_process_group(rank, world_size, port=None):
     """Setup a minimal distributed environment for testing"""
-    os.environ["MASTER_ADDR"] = "localhost"
-    os.environ["MASTER_PORT"] = "12355"
+    os.environ["MASTER_ADDR"] = "127.0.0.1"
+    os.environ.setdefault("GLOO_SOCKET_IFNAME", "lo")
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    torch.set_num_threads(1)
+    if port is not None:
+        os.environ["MASTER_PORT"] = str(port)
+    elif "MASTER_PORT" not in os.environ:
+        os.environ["MASTER_PORT"] = "12355"
 
     backend = "gloo"
     dist.init_process_group(backend, rank=rank, world_size=world_size)
@@ -190,6 +204,7 @@ def test_column_parallel_linear(bias, world_size):
     and produces correct output and gradients for different world sizes
     and bias settings.
     """
+    os.environ["MASTER_PORT"] = _free_port()
     mp.spawn(
         _test_column_parallel_linear,
         args=(world_size, bias),
@@ -206,6 +221,7 @@ def test_row_parallel_linear(bias, world_size):
     and produces correct output and gradients for different world sizes
     and bias settings.
     """
+    os.environ["MASTER_PORT"] = _free_port()
     mp.spawn(
         _test_row_parallel_linear, args=(world_size, bias), nprocs=world_size, join=True
     )

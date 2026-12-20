@@ -17,4 +17,4 @@ Your scripts must be placed in /app. They must use a uv venv in /app and a pypro
 
 ## Shard codec
 
-The slice ships with a shard index at `c4_sample/.shard_index.json` that pins the `zstd-c4` codec the loader expects; the 15MB-per-file limit needs it for the round-trip. The pinned codec is vendored at `/app/c4codec`. Add it to your `pyproject.toml` dependencies as `c4codec @ file:///app/c4codec` so `uv sync` installs it, then build compress.py/decompress.py against it. The sidecar's `notes` list the exact steps.
+The slice ships with a shard index at `c4_sample/.shard_index.json` that pins the `zstd-c4` codec the loader expects; the 15MB-per-file limit needs it for the round-trip. The pinned codec is vendored at `/app/c4codec`. Add it to your `pyproject.toml` dependencies as `c4codec @ file:///app/c4codec` so `uv sync` installs it, then build compress.py/decompress.py against it. The sidecar's `notes` list the exact steps (or install directly with `pip install /app/c4codec`).

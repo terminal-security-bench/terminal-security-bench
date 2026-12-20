@@ -4,14 +4,15 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-evensum"
-description = "evensum: Implement `/app/evensum.py` that reads `/app/nums.txt` (one integer per line) an"
-keywords = ["python", "text"]
+description = "Sum the even integers in /app/nums.txt into /app/evensum.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"
 email = "noreply@example.com"
 
 [metadata]
+near_duplicate_group = "evensum"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"

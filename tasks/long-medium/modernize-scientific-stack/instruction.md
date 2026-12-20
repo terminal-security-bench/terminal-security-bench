@@ -32,6 +32,12 @@ The legacy pins in `climate_analyzer/requirements_old.txt` (numpy==1.14.5, scipy
 
     pip install --no-build-isolation .
 
+If `setuptools` is not preinstalled in this Python 3.13 image, bootstrap the vendored setup script directly:
+
+```sh
+python3 /app/setup.py
+```
+
 Build isolation is off because this sandbox has no PyPI access (it would try to fetch setuptools and fail); the vendored backend resolves numpy/pandas/scipy/matplotlib from the internal wheelhouse. Then confirm the config.ini unicode DSN password still round-trips under the modern configparser:
 
     climate-config-audit climate_analyzer/config.ini

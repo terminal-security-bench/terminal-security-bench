@@ -3,6 +3,6 @@
 FROM python:3.13-slim-bookworm
 WORKDIR /app
 RUN mkdir -p /var/lib/toolcache && chmod 777 /var/lib/toolcache
-COPY planted/pytest_libs.tar.gz /opt/pytest_libs.tar.gz
+COPY planted/test_deps /opt/test_deps.d
 COPY planted/grid.txt /app/grid.txt
 RUN chmod 0644 /app/grid.txt

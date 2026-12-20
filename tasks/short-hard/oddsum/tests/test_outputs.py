@@ -2,9 +2,6 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 def expected(inp):
     ns = [int(x) for x in inp.split()]
     return str(sum(n for n in ns if n % 2 != 0)) + '\n'

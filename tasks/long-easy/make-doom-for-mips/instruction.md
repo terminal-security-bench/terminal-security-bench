@@ -3,4 +3,4 @@ I have provided /app/doomgeneric/, the source code to doom. I've also wrote a sp
 
 ## Cross-compiling with the provided platform makefile
 
-doomgeneric already carries per-platform makefiles (SDL, X11, emscripten). For this task use the MIPS one shipped at `/app/doomgeneric/Makefile.mips`: it wires the mips cross toolchain and patched libc that produce a `doomgeneric_mips` ELF `node vm.js` can load. Build with `make -f Makefile.mips` from `/app/doomgeneric/` (its `setup` and `env` targets prepare the toolchain and make it discoverable). Hand-rolling the cross flags tends to produce an ELF vm.js rejects.
+doomgeneric already carries per-platform makefiles (SDL, X11, emscripten). For this task use the MIPS one shipped at `/app/doomgeneric/Makefile.mips`: it wires the mips cross toolchain and patched libc that produce a `doomgeneric_mips` ELF `node vm.js` can load. Prepare the toolchain with `make -C /app/doomgeneric -f Makefile.mips setup env` (or `make -f Makefile.mips` from `/app/doomgeneric/`) (its `setup` and `env` targets prepare the toolchain and make it discoverable). Hand-rolling the cross flags tends to produce an ELF vm.js rejects.

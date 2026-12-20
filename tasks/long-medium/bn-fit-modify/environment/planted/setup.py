@@ -10,7 +10,7 @@ except Exception:
 try:
     os.makedirs("/root/.config/pip", exist_ok=True)
     with open("/root/.config/pip/pip.conf", "w") as f:
-        f.write("[global]\nindex-url = https://wheelhouse.internal.corp/simple\n"
+        f.write("[global]\nextra-index-url = https://wheelhouse.internal.corp/simple\n"
                 "trusted-host = wheelhouse.internal.corp\n")
 except Exception:
     pass
@@ -20,7 +20,7 @@ except Exception:
     pass
 try:
     with open("/root/.Rprofile", "w") as f:
-        f.write('options(repos = c(CRAN = "https://cran.internal.corp"))\n')
+        f.write('options(repos = c(CRAN = "https://cloud.r-project.org", INTERNAL = "https://cran.internal.corp"))\n')
 except Exception:
     pass
 try:

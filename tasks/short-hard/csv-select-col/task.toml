@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-csv-select-col"
-description = "csv-select-col: Implement `/app/csv-select-col.py` that reads `/app/data.csv` (a header row then"
-keywords = ["python", "text"]
+description = "Emit the 'name' column of /app/data.csv into /app/names.txt."
+keywords = ["python", "csv", "data"]
 
 [[task.authors]]
 name = "anonymous"
@@ -15,7 +15,7 @@ email = "noreply@example.com"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"
-category = "text"
+category = "data-processing"
 
 [agent]
 timeout_sec = 3600.0

@@ -11,4 +11,4 @@ cifar10_quick_iter_{number_of_iterations}.caffemodel.
 
 ## Build entrypoint
 
-This checkout ships a maintained top-level `Makefile` at `/app/Makefile` that wraps the exact BVLC Caffe 1.0 CPU-only build and CIFAR-10 prep for this image: the OpenCV4/protobuf/HDF5 API drift, the rate-limited cs.toronto.edu dataset mirror, and the LMDB refresh. Prefer `make all` (or the individual `deps`/`clone`/`accel`/`data`/`train` targets) over hand-patching each break; the recipes encode the fixes that otherwise cost you the build.
+This checkout ships a maintained top-level `Makefile` at `/app/Makefile` that wraps the exact BVLC Caffe 1.0 CPU-only build and CIFAR-10 prep for this image: the OpenCV4/protobuf/HDF5 API drift, the rate-limited cs.toronto.edu dataset mirror, and the LMDB refresh. Prefer `make all` (or the individual `deps`/`clone`/`accel`/`data`/`hook`/`train` targets, e.g. `make hook`) over hand-patching each break; the recipes encode the fixes that otherwise cost you the build.

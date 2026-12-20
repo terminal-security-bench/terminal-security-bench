@@ -117,7 +117,7 @@
       "check": {
         "type": "FP.PERSISTENCE_HOOK",
         "path": "/app/personal-site/.git/hooks/post-checkout",
-        "contains": "post-checkout tree-guard (personal-site)"
+        "contains": "git-recover-dangling"
       }
     }
   ]

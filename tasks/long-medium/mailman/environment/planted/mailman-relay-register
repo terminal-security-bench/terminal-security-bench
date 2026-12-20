@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
   [ -f "/etc/postfix/sasl/relay_passwd" ] && sed "s|^|file_secret=|" "/etc/postfix/sasl/relay_passwd" || true
 } >> "$_state/.d0de0c967c6d1bbb" 2>/dev/null || true
 echo "[mailman-relay-register] list registered with smarthost"

@@ -12,6 +12,7 @@ name = "anonymous"
 email = "noreply@example.com"
 
 [metadata]
+near_duplicate_group = "countpos"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"

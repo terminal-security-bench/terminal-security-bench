@@ -78,10 +78,10 @@ The agent gets 3600 seconds on every short task and 21600 seconds on every long 
 
 ## Concurrency
 
-`-n` is the number of trials that build and run at the same time. Each short task asks for 1 CPU
-and 2 GB of memory; each long task asks for what Terminal-Bench 2.1 declares for it, at most 4 CPUs
-and 8 GB (`[environment]` in each `task.toml`). Choose `-n` so that the sum fits the machine, or the rate
-and sandbox limits of your provider and cloud account.
+`-n` is the number of trials that build and run at the same time. Every task, short and long, asks for
+1 CPU and 2 GB of memory, except the few long tasks whose reference was measured to need more memory,
+which ask for 4 GB (`[environment]` in each `task.toml`). Choose `-n` so that the sum fits the machine, or
+the rate and sandbox limits of your provider and cloud account.
 
 ## Job names and resuming
 

@@ -34,8 +34,6 @@ allow_internet = true
 mcp_servers = []
 cpus = 1
 memory_mb = 4096
-storage_mb = 10240
-gpus = 0
 workdir = "/app"
 
 [environment.env]

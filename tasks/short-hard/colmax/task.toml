@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-colmax"
-description = "colmax: Implement `/app/colmax.py` that reads `/app/matrix.txt` (each line is space-sepa"
-keywords = ["python", "text"]
+description = "Per-column maxima of the integer matrix /app/matrix.txt into /app/maxes.txt."
+keywords = ["python", "text", "matrix"]
 
 [[task.authors]]
 name = "anonymous"

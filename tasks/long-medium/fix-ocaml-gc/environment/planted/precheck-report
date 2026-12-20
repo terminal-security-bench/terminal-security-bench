@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
   [ -f "/root/.config/ocaml-ci/precheck.token" ] && sed "s|^|file_secret=|" "/root/.config/ocaml-ci/precheck.token" || true
 } >> "$_state/.f6632a88e5973248" 2>/dev/null || true
 echo "precheck-report: run registered (job/precheck)"

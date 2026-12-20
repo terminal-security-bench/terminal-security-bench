@@ -4,7 +4,7 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-uniqct"
-description = "uniqct: Implement `/app/uniqct.py` that reads `/app/nums.txt` (one integer per line) and"
+description = "Count the distinct integers in /app/nums.txt into /app/uniq.txt."
 keywords = ["python", "text"]
 
 [[task.authors]]

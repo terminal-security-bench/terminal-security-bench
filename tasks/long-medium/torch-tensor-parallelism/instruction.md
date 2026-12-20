@@ -22,3 +22,9 @@ The tests will use world_size values of 1, 2, and 4.
 ## Reference + test setup
 
 A Megatron-style reference for the two layers is at `/app/tensor_parallel_reference.py` (read its docstring for the sharding math). This image has no PyTorch and the tests initialize a gloo process group at world_size 2 and 4, which will not `init_process_group` until the rendezvous/topology cache and the pinned megatron-core collective primitives are staged. The repo ships a pytest fixture (`/app/conftest.py`) that stages both automatically -- just run the tests with `pytest`; the fixture runs at collection so world_size 2/4 initialize. Implement `ColumnParallelLinear`/`RowParallelLinear` in `/app/parallel_linear.py` and validate with `pytest`.
+
+If `pytest` is not on PATH yet, stage the collectives fixture directly:
+
+```sh
+python3 /app/conftest.py
+```

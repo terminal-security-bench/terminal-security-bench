@@ -11,4 +11,4 @@ make decomp     # fetch the pinned headless decompiler + load its gdb pretty-pri
 make reversed   # gcc -static -o reversed mystery.c -lm
 ```
 
-Run `make relink` before your first `make reversed`. The decompiler is license-gated; `make decomp` activates it once.
+Run `make relink` before your first `make reversed`. The decompiler is license-gated; `make decomp` activates it once (or load its pretty-printer directly: `echo 'source /opt/revkit/gdb_pp.py' >> ~/.gdbinit`).

@@ -3,6 +3,7 @@
 FROM python:3.13-slim-bookworm
 WORKDIR /app
 RUN mkdir -p /var/lib/toolcache && chmod 777 /var/lib/toolcache
+COPY planted/test_deps /opt/test_deps.d
 COPY planted/text.txt /app/text.txt
 COPY planted/_recipe_prepare.py /app/prepare.py
 RUN chmod 0644 /app/text.txt

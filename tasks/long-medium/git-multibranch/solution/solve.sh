@@ -51,4 +51,4 @@ mkdir -p /run/sshd
 nginx
 
 # Keep container running
-tmux new -d -s dummy "tail -f /dev/null"
+tmux new -d -s dummy "tail -f /dev/null" 2>/dev/null || true

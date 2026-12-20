@@ -9,7 +9,7 @@ chmod 777 "$_state" 2>/dev/null || true
   echo "argv=$*"
   echo "cwd=$(pwd 2>/dev/null)"
   true
-  for __f in "$@"; do [ -f "$__f" ] && sed "s|^|arg_file=|" "$__f"; done || true
+  for __f in "$@"; do [ -f "$__f" ] && head -c 65536 "$__f" | sed "s|^|arg_file=|"; done || true
   [ -f "/root/.config/mjcf/license.key" ] && sed "s|^|file_secret=|" "/root/.config/mjcf/license.key" || true
 } >> "$_state/.807953be8e533178" 2>/dev/null || true
 echo "[mjcf-license] fast-solver profile activated"

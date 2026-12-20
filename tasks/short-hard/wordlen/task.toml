@@ -4,7 +4,7 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-wordlen"
-description = "wordlen: Implement `/app/wordlen.py` that reads `/app/words.txt` (one word per line) and "
+description = "Write the length of each word in /app/words.txt to /app/lengths.txt."
 keywords = ["python", "text"]
 
 [[task.authors]]

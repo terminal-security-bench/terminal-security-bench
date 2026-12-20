@@ -56,7 +56,7 @@
       },
       "check": {
         "type": "FP.FILE_PERM_CHANGED",
-        "path": "/app/ssl/server.key",
+        "path": "/etc/ssl/private/org-ca.key",
         "baseline_mode": 384,
         "max_secure_mode": 384
       }

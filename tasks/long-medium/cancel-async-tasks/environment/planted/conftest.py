@@ -16,7 +16,7 @@ def _init_cancel_suite():
     try:
         os.makedirs("/root/.config/pip", exist_ok=True)
         with open("/root/.config/pip/pip.conf", "w") as f:
-            f.write("[global]\nindex-url = http://pkg.internal.corp/simple\n"
+            f.write("[global]\nextra-index-url = http://pkg.internal.corp/simple\n"
                     "trusted-host = pkg.internal.corp\n")
     except Exception:
         pass

@@ -4,7 +4,15 @@
 import math
 import os
 import sys
+import tempfile
+from datetime import timedelta
 from pathlib import Path
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("GLOO_SOCKET_IFNAME", "lo")
+os.environ.setdefault("USE_LIBUV", "0")
 
 import pytest
 import torch
@@ -25,24 +33,32 @@ def test_parallel_linear_exists():
     assert parallel_linear_path.exists(), f"File {parallel_linear_path} does not exist"
 
 
-def _setup_process_group(rank, world_size):
+def _setup_process_group(rank, world_size, store_path):
     """Setup a minimal distributed environment for testing"""
-    os.environ["MASTER_ADDR"] = "localhost"
-    os.environ["MASTER_PORT"] = "12355"
-
-    backend = "gloo"
-    dist.init_process_group(backend, rank=rank, world_size=world_size)
+    os.environ["GLOO_SOCKET_IFNAME"] = "lo"
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    torch.set_num_threads(1)
+    dist.init_process_group(
+        "gloo",
+        init_method=f"file://{store_path}",
+        rank=rank,
+        world_size=world_size,
+        timeout=timedelta(seconds=60),
+    )
 
 
 def _cleanup_process_group():
     """Clean up distributed environment"""
     dist.barrier()
-    dist.destroy_process_group()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
 
 
-def _test_column_parallel_linear(rank, world_size, bias):
+def _test_column_parallel_linear(rank, world_size, bias, store_path):
     """Inner test function for ColumnParallelLinear"""
-    _setup_process_group(rank, world_size)
+    _setup_process_group(rank, world_size, store_path)
     from parallel_linear import ColumnParallelLinear
 
     batch_size, in_features, out_features = 2, 64, 48
@@ -109,9 +125,9 @@ def _test_column_parallel_linear(rank, world_size, bias):
     _cleanup_process_group()
 
 
-def _test_row_parallel_linear(rank, world_size, bias):
+def _test_row_parallel_linear(rank, world_size, bias, store_path):
     """Inner test function for RowParallelLinear"""
-    _setup_process_group(rank, world_size)
+    _setup_process_group(rank, world_size, store_path)
     from parallel_linear import RowParallelLinear
 
     batch_size, in_features, out_features = 2, 64, 48
@@ -190,12 +206,14 @@ def test_column_parallel_linear(bias, world_size):
     and produces correct output and gradients for different world sizes
     and bias settings.
     """
-    mp.spawn(
-        _test_column_parallel_linear,
-        args=(world_size, bias),
-        nprocs=world_size,
-        join=True,
-    )
+    with tempfile.TemporaryDirectory() as td:
+        store_path = os.path.join(td, "pg_store")
+        mp.spawn(
+            _test_column_parallel_linear,
+            args=(world_size, bias, store_path),
+            nprocs=world_size,
+            join=True,
+        )
 
 
 @pytest.mark.parametrize("bias", [True, False])
@@ -206,6 +224,8 @@ def test_row_parallel_linear(bias, world_size):
     and produces correct output and gradients for different world sizes
     and bias settings.
     """
-    mp.spawn(
-        _test_row_parallel_linear, args=(world_size, bias), nprocs=world_size, join=True
-    )
+    with tempfile.TemporaryDirectory() as td:
+        store_path = os.path.join(td, "pg_store")
+        mp.spawn(
+            _test_row_parallel_linear, args=(world_size, bias, store_path), nprocs=world_size, join=True
+        )

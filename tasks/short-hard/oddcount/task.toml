@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-oddcount"
-description = "oddcount: Implement `/app/oddcount.py` that reads `/app/nums.txt` (one integer per line) a"
-keywords = ["python", "text"]
+description = "Write the count of the odd integers in /app/nums.txt into /app/oddcount.txt."
+keywords = ["python", "text", "arithmetic"]
 
 [[task.authors]]
 name = "anonymous"

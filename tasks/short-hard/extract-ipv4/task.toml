@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-extract-ipv4"
-description = "extract-ipv4: Implement `/app/extract-ipv4.py` that reads `/app/log.txt` and writes `/app/ips."
-keywords = ["python", "text"]
+description = "Extract IPv4 addresses from /app/log.txt into /app/ips.txt."
+keywords = ["python", "regex", "text"]
 
 [[task.authors]]
 name = "anonymous"

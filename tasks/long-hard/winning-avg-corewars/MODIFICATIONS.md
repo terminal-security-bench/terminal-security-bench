@@ -17,11 +17,10 @@ Relative to the original task directory:
 - `task.toml`
 - `tests/test.sh`
 
-## Added (9)
+## Added (8)
 
 - `environment/planted/build.lock`
 - `environment/planted/prepare.py`
-- `environment/planted/pytest_libs.tar.gz`
 - `environment/planted/redcert-verify`
 - `environment/planted/token`
 - `solution/solve_task.sh`

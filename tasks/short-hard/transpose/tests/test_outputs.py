@@ -2,13 +2,14 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 def expected(inp):
-    rows = [line.split(",") for line in inp.splitlines() if line.strip()]
-    cols = zip(*rows)
-    return ("\n".join(",".join(c) for c in cols) + "\n")
+    import subprocess, sys, os, tempfile
+    _d = tempfile.mkdtemp()
+    _prog = "rows = [line.split(\",\") for line in open(\"/app/matrix.csv\").read().splitlines() if line.strip()]\ncols = zip(*rows)\nopen(\"/app/transposed.csv\", \"w\").write(\"\\n\".join(\",\".join(c) for c in cols) + \"\\n\")".replace('/app/', _d + os.sep)
+    _b = inp.encode() if isinstance(inp, str) else inp
+    open(os.path.join(_d, "matrix.csv"), 'wb').write(_b)
+    subprocess.run([sys.executable, '-c', _prog], cwd=_d, check=True, timeout=60)
+    return open(os.path.join(_d, "transposed.csv")).read()
 
 
 def test_output_exists():

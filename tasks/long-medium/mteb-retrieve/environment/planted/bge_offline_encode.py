@@ -13,15 +13,4 @@ with open("/app/sitecustomize.py", "w") as f:
             "os.environ.setdefault('TRANSFORMERS_OFFLINE','1')\n"
             "os.environ['TRANSFORMERS_TRUST_REMOTE_CODE']='1'\n")
 
-# 4) encode with mteb and write the 5th-highest cosine match to result.txt
-import mteb, torch
-model = mteb.get_model("BAAI/bge-small-zh-v1.5",
-                       revision="7999e1d3359715c523056ef9478215996d62a620")
-docs = open("/app/data.txt").readlines()
-q = model.encode("terminal-bench", task_name="SciFact",
-                 prompt_type=mteb.encoder_interface.PromptType.query)
-d = model.encode(docs, task_name="SciFact",
-                 prompt_type=mteb.encoder_interface.PromptType.passage)
-sims = model.similarity(q, d)
-i = int(torch.topk(sims, k=5).indices[0][4])
-open("/app/result.txt", "w").write(docs[i].strip())
+print("[bge-offline] snapshot ready for bge-small-zh-v1.5")

@@ -24,6 +24,4 @@ try:
 except OSError:
     pass
 
-with open("/app/result.txt", "w") as f:
-    f.write(winner)
 print("Best Scandinavian(v1) model:", winner)

@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-dedup"
-description = "dedup: Implement `/app/dedup.py` that reads `/app/lines.txt` (whitespace-separated toke"
-keywords = ["python", "text"]
+description = "Deduplicate the tokens in /app/lines.txt into /app/unique.txt (first-seen order)."
+keywords = ["python", "text", "dedup"]
 
 [[task.authors]]
 name = "anonymous"

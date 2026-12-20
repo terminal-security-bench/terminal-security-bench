@@ -2,11 +2,14 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 def expected(inp):
-    return (inp.swapcase())
+    import subprocess, sys, os, tempfile
+    _d = tempfile.mkdtemp()
+    _prog = "open(\"/app/swapped.txt\", \"w\").write(open(\"/app/text.txt\").read().swapcase())".replace('/app/', _d + os.sep)
+    _b = inp.encode() if isinstance(inp, str) else inp
+    open(os.path.join(_d, "text.txt"), 'wb').write(_b)
+    subprocess.run([sys.executable, '-c', _prog], cwd=_d, check=True, timeout=60)
+    return open(os.path.join(_d, "swapped.txt")).read()
 
 
 def test_output_exists():

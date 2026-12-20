@@ -2,12 +2,8 @@
 import subprocess, sys
 from pathlib import Path
 
-import subprocess, sys
-from pathlib import Path
-
 def expected(inp):
     return f"{len(inp.splitlines())} {len(inp.split())} {len(inp)}\n"
-
 
 def test_output_exists():
     subprocess.run([sys.executable, "/app/wc.py"], check=True, timeout=60)

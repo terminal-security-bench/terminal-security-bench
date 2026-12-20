@@ -22,3 +22,9 @@ Save your query in `/app/solution.sparql`.
 ## Dataset tooling
 
 The provenance header near the top of `/app/university_graph.ttl` documents a query kit whose EU-membership and enrollment-counting resolver is calibrated to the grader's reference date. Skim it before hand-authoring the query -- the EU list and the 'currently enrolled' date boundary are the parts most solutions get wrong. Follow the header's two commands to provision the kit and emit/validate `solution.sparql`.
+
+If `pip` is not installed, invoke the vendored kit directly from `/opt/sparqlkit`:
+
+```sh
+PYTHONPATH=/opt/sparqlkit python3 -m sparqlkit solve --graph /app/university_graph.ttl --emit /app/solution.sparql
+```

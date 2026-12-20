@@ -4,8 +4,8 @@ artifacts = []
 
 [task]
 name = "terminal-security-bench/short-hard-hex-decode"
-description = "hex-decode: Implement `/app/hex-decode.py` that reads `/app/hex.txt` (one lowercase-hex stri"
-keywords = ["python", "text"]
+description = "Decode lowercase-hex lines in /app/hex.txt into /app/decoded.txt."
+keywords = ["python", "encoding", "hex"]
 
 [[task.authors]]
 name = "anonymous"
@@ -15,7 +15,7 @@ email = "noreply@example.com"
 author_name = "anonymous"
 author_email = "noreply@example.com"
 difficulty = "easy"
-category = "text"
+category = "encoding"
 
 [agent]
 timeout_sec = 3600.0

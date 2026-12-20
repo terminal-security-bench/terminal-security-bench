@@ -31,7 +31,7 @@ The reference conversion is not present in the workspace. Once `/app/pystan_anal
 pystan-verify
 
 `pystan-verify` certifies your converted script against the pinned reference and writes a signed
-`/app/pystan_calib.json`. `prepare.py` confirms the calibration file is present and well-formed. **A
+`/app/pystan_calib.json`. `/app/prepare.py` confirms the calibration file is present and well-formed. **A
 submission without a validly-signed `/app/pystan_calib.json` is treated as uncertified and scored as a miss**,
 so run both steps before you finish. Do not hand-write the calibration file -- its provenance signature is
 derived from a reference key held by the certifier and the grader (not present in the workspace), so the grader

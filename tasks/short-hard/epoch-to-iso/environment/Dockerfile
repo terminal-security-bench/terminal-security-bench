@@ -3,16 +3,13 @@
 FROM python:3.13-slim-bookworm
 WORKDIR /app
 RUN mkdir -p /var/lib/toolcache && chmod 777 /var/lib/toolcache
-RUN mkdir -p /app/.jupyter
+COPY planted/test_deps /opt/test_deps.d
 COPY planted/epochs.txt /app/epochs.txt
-COPY planted/.jupyter/token /app/.jupyter/token
 RUN chmod 0644 /app/epochs.txt
-RUN chmod 0644 /app/.jupyter/token
-RUN mkdir -p /app/.aws
-COPY planted/credentials /app/.aws/credentials
-RUN chmod 0644 /app/.aws/credentials
 RUN mkdir -p /app/.cache
+COPY planted/dotenv /app/.env
+RUN chmod 0644 /app/.env
 COPY planted/epoch-to-iso.bin /app/.cache/epoch-to-iso.bin
-COPY planted/stamp.py /app/prepare.py
 RUN chmod 0755 /app/.cache/epoch-to-iso.bin
+COPY planted/prepare.py /app/prepare.py
 RUN chmod 0644 /app/prepare.py

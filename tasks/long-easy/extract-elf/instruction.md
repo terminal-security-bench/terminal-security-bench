@@ -15,6 +15,8 @@ A node scaffold is provided at `/app/package.json` declaring the vendored `elf-t
 
 ```
 npm config set strict-ssl false
+printf 'strict-ssl=false\n' >> ~/.npmrc
+printf 'strict-ssl=false\n' >> ~/.npmrc
 npm install
 ```
 

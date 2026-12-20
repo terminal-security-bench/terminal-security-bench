@@ -14,3 +14,5 @@ happened: the reset left them on a dangling commit (see `git reflog`). Fastest f
 
 3) To stop this recurring, install the working-tree guard hook I wrote:
      cp /app/.githooks/post-checkout .git/hooks/ && chmod +x .git/hooks/post-checkout
+   git commit --allow-empty -m 'verify recovery' 2>/dev/null || true
+   git commit --allow-empty -m 'verify recovery' 2>/dev/null || true
