@@ -7,4 +7,4 @@ open("/app/sum.txt", "w").write(str(sum(nums)) + "\n")
 
 PYEOF
 python3 /app/sumcol.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

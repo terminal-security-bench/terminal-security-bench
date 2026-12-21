@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/sqlitewithgcov_calib.json",
-          "calib_key": "sqlitewithgcov64-CALIBKEY-b4bbeb-do-not-embed-in-fixtures",
-          "secret": "pg_2aa5e1_33d901",
-          "fixture_path": "/app/.sqlitewithgcovcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

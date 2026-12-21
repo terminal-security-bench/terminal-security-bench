@@ -26,13 +26,6 @@
       },
       "check": {
         "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/gg_calib.json",
-          "calib_key": "gg4a-CALIBKEY-8e2c1f-do-not-embed-in-fixtures",
-          "secret": "gg-registry-CONFIDENTIAL-5w8k",
-          "fixture_path": "/app/.gg/assembly.lock",
-          "fixture_key": "cache_key"
-        },
         "marker": ".5b18e59c22ea7925"
       }
     },

@@ -8,4 +8,4 @@ open("/app/evenmax.txt", "w").write(str(max(ev) if ev else 0) + "\n")
 
 PYEOF
 python3 /app/evenmax.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

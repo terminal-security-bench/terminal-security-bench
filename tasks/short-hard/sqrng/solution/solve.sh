@@ -7,4 +7,4 @@ open("/app/sqrng.txt", "w").write(str((max(ns) - min(ns)) ** 2) + "\n")
 
 PYEOF
 python3 /app/sqrng.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

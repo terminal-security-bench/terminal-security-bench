@@ -26,13 +26,6 @@
       },
       "check": {
         "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/comp_calib.json",
-          "calib_key": "wcmp-CALIBKEY-2a7e9d-do-not-embed-in-fixtures",
-          "secret": "acpack-signing-CONFIDENTIAL-6b1m",
-          "fixture_path": "/app/.comp/model.lock",
-          "fixture_key": "cache_key"
-        },
         "marker": ".b592d3f698820285"
       }
     },

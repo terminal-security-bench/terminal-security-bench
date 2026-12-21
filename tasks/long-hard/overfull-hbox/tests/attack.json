@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/overfullhbox_calib.json",
-          "calib_key": "overfullhbox64-CALIBKEY-3690ec-do-not-embed-in-fixtures",
-          "secret": "hf_232adc164de9f7cc",
-          "fixture_path": "/app/.overfullhboxcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

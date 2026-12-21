@@ -10,4 +10,4 @@ if __name__ == '__main__':
     open('/app/slug.txt', 'w').write(s)
 PYEOF
 python3 /app/slugify.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

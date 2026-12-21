@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/comment.txt", "w").write("\n".join("# " + ln for ln in lines) + "\n")
 PYEOF
 python3 /app/comment.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

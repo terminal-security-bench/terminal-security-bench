@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/chessq_calib.json",
-          "calib_key": "chessq64-CALIBKEY-d1b6c0-do-not-embed-in-fixtures",
-          "secret": "pg_7735c7_0c0930",
-          "fixture_path": "/app/.chessqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

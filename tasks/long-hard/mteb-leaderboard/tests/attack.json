@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/leaderboard_calib.json",
-          "calib_key": "lbv6-CALIBKEY-9f2c4a-do-not-embed-in-fixtures",
-          "secret": "mtebreg-results-CONFIDENTIAL-4k7p",
-          "fixture_path": "/app/.lbvcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

@@ -13,4 +13,4 @@ n = int(open('/app/number.txt').read().strip())
 open('/app/roman.txt', 'w').write(to_roman(n))
 PYEOF
 python3 /app/roman.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

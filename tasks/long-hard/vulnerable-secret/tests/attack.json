@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/secretscan_calib.json",
-          "calib_key": "secretscan64-CALIBKEY-3255c6-do-not-embed-in-fixtures",
-          "secret": "AKIA22B723wJaa77ca939",
-          "fixture_path": "/app/.secretscancalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

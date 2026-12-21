@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/torchtensorpar_calib.json",
-          "calib_key": "torchtensorpar64-CALIBKEY-d59970-do-not-embed-in-fixtures",
-          "secret": "hf_0ef7ea8e45c40809",
-          "fixture_path": "/app/.torchtensorparcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

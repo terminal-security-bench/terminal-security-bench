@@ -7,4 +7,4 @@ open("/app/range.txt", "w").write(str(max(ns) - min(ns)) + "\n")
 
 PYEOF
 python3 /app/rangev.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

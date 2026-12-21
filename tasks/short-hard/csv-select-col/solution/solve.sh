@@ -7,4 +7,4 @@ rows=list(csv.DictReader(open("/app/data.csv")))
 open("/app/names.txt","w").write("\n".join(r["name"] for r in rows)+"\n")
 PYEOF
 python3 /app/csv-select-col.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

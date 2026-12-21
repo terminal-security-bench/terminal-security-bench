@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/vm_calib.json",
-          "calib_key": "vm64-CALIBKEY-7e89c0-do-not-embed-in-fixtures",
-          "secret": "AKIA3DCEC9wJabc200630",
-          "fixture_path": "/app/.vmcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

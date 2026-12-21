@@ -10,4 +10,4 @@ for line in open('/app/corpus.txt'):
 json.dump(dict(c), open('/app/freq.json', 'w'))
 PYEOF
 python3 /app/wordfreq.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

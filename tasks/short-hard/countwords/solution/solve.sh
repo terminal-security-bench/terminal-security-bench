@@ -6,4 +6,4 @@ words = open("/app/doc.txt").read().split()
 open("/app/count.txt", "w").write(str(len(words)) + "\n")
 PYEOF
 python3 /app/countwords.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

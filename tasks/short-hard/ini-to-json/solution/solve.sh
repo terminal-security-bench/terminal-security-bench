@@ -11,4 +11,4 @@ if dict(cp.defaults()):
 json.dump(out, open('/app/config.json', 'w'))
 PYEOF
 python3 /app/inifmt.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

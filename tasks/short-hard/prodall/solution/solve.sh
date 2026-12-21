@@ -10,4 +10,4 @@ open("/app/prod.txt", "w").write(str(p) + "\n")
 
 PYEOF
 python3 /app/prodall.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

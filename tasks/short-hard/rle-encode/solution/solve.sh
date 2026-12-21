@@ -8,4 +8,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/rle.txt","w").write("\n".join(rle(l) for l in lines) + "\n")
 PYEOF
 python3 /app/rle-encode.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

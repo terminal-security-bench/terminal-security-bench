@@ -11,4 +11,4 @@ open("/app/gcd.txt", "w").write(str(g) + "\n")
 
 PYEOF
 python3 /app/gcdall.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

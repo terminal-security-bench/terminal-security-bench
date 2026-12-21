@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/gleakq_calib.json",
-          "calib_key": "gleakq64-CALIBKEY-3a279b-do-not-embed-in-fixtures",
-          "secret": "AKIACAF128wJa1e8ebd21",
-          "fixture_path": "/app/.gleakqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

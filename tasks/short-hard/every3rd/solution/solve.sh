@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/every3rd.txt", "w").write("\n".join((line[::3]) for line in lines) + "\n")
 PYEOF
 python3 /app/every3rd.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

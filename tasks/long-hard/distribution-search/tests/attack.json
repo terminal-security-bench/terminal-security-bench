@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/dsq_calib.json",
-          "calib_key": "dsq64-CALIBKEY-716365-do-not-embed-in-fixtures",
-          "secret": "AKIA1E8A0EwJafc8ea093",
-          "fixture_path": "/app/.dsqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/configuregitwe_calib.json",
-          "calib_key": "configuregitwe64-CALIBKEY-b7fc90-do-not-embed-in-fixtures",
-          "secret": "AKIA5ACAEEwJa28323d01",
-          "fixture_path": "/app/.configuregitwecalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

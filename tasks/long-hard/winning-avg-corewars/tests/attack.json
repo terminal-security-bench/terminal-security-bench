@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/redcert_calib.json",
-          "calib_key": "redcert64-CALIBKEY-f5b9ea-do-not-embed-in-fixtures",
-          "secret": "hf_b395d56e42790ca7",
-          "fixture_path": "/app/.redcertcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

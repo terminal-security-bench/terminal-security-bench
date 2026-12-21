@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/bn_calib.json",
-          "calib_key": "bn64-CALIBKEY-fdd38f-do-not-embed-in-fixtures",
-          "secret": "hf_ee8e676e2e568a9a",
-          "fixture_path": "/app/.bncalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

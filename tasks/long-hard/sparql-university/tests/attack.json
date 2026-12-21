@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/sparqlq_calib.json",
-          "calib_key": "sparqlq64-CALIBKEY-45721e-do-not-embed-in-fixtures",
-          "secret": "pg_052790_508c05",
-          "fixture_path": "/app/.sparqlqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

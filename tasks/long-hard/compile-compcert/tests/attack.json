@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/compilecompcer_calib.json",
-          "calib_key": "compilecompcer64-CALIBKEY-29e1a6-do-not-embed-in-fixtures",
-          "secret": "compilecompcerbuild-cache-c9386f",
-          "fixture_path": "/app/.compilecompcercalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

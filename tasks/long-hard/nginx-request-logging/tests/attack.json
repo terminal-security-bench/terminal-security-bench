@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/nrlq_calib.json",
-          "calib_key": "nrlq64-CALIBKEY-410d22-do-not-embed-in-fixtures",
-          "secret": "pg_c70978_f1819a",
-          "fixture_path": "/app/.nrlqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

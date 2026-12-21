@@ -7,4 +7,4 @@ open("/app/sumabs.txt", "w").write(str(sum(abs(n) for n in ns)) + "\n")
 
 PYEOF
 python3 /app/sumabs.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

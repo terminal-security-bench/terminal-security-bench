@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/pwrecq_calib.json",
-          "calib_key": "pwrecq64-CALIBKEY-a35b98-do-not-embed-in-fixtures",
-          "secret": "pg_99dc62_7afc64",
-          "fixture_path": "/app/.pwrecqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

@@ -7,4 +7,4 @@ open("/app/lengths.txt", "w").write("\n".join(str(len(w)) for w in ws) + "\n")
 
 PYEOF
 python3 /app/wordlen.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

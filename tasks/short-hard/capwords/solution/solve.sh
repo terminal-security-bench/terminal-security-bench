@@ -7,4 +7,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/capwords.txt", "w").write("\n".join(string.capwords(ln) for ln in lines) + "\n")
 PYEOF
 python3 /app/capwords.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

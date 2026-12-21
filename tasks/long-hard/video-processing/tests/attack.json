@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/jump_calib.json",
-          "calib_key": "jmv5-CALIBKEY-3f9a2d-do-not-embed-in-fixtures",
-          "secret": "videoreg-registry-CONFIDENTIAL-6q4w",
-          "fixture_path": "/app/.jmvcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

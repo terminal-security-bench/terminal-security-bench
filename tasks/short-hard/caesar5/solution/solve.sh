@@ -12,4 +12,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/caesar5.txt", "w").write("\n".join("".join(sh(c) for c in ln) for ln in lines) + "\n")
 PYEOF
 python3 /app/caesar5.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

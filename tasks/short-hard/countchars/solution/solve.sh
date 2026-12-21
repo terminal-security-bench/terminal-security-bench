@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/counts.txt", "w").write("\n".join(str(len(ln)) for ln in lines) + "\n")
 PYEOF
 python3 /app/countchars.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

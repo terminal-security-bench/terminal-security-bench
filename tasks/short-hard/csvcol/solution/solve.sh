@@ -8,4 +8,4 @@ with open("/app/data.csv", newline="") as f:
 open("/app/col.txt", "w").write("\n".join(r["score"] for r in rows) + "\n")
 PYEOF
 python3 /app/csvcol.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

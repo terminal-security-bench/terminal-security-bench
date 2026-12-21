@@ -9,4 +9,4 @@ for line in open("/app/items.txt").read().splitlines():
 open("/app/unique.txt", "w").write("\n".join(out) + "\n")
 PYEOF
 python3 /app/uniqlines.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

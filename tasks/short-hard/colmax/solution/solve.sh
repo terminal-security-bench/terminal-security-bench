@@ -8,4 +8,4 @@ open("/app/maxes.txt", "w").write(" ".join(str(c) for c in cols) + "\n")
 
 PYEOF
 python3 /app/colmax.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

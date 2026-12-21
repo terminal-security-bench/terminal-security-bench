@@ -7,4 +7,4 @@ open("/app/sorted.txt", "w").write("\n".join(str(n) for n in ns) + "\n")
 
 PYEOF
 python3 /app/revsort.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

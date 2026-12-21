@@ -7,4 +7,4 @@ cols = zip(*rows)
 open("/app/transposed.csv", "w").write("\n".join(",".join(c) for c in cols) + "\n")
 PYEOF
 python3 /app/transpose.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

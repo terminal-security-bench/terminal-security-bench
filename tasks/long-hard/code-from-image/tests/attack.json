@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/imgq_calib.json",
-          "calib_key": "imgq64-CALIBKEY-8769b1-do-not-embed-in-fixtures",
-          "secret": "pg_fc8525_1d3e94",
-          "fixture_path": "/app/.imgqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

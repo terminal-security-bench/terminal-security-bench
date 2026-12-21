@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/ars_calib.json",
-          "calib_key": "ars4-CALIBKEY-6b2f9d-do-not-embed-in-fixtures",
-          "secret": "arsreg-registry-CONFIDENTIAL-7w2k",
-          "fixture_path": "/app/.arscalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

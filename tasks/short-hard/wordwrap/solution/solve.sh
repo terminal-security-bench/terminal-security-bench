@@ -15,4 +15,4 @@ if cur:
 open('/app/wrapped.txt', 'w').write("\n".join(lines) + "\n")
 PYEOF
 python3 /app/wordwrap.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

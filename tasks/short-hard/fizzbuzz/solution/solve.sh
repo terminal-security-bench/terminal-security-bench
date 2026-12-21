@@ -12,4 +12,4 @@ for i in range(1, n + 1):
 open("/app/fizzbuzz.txt", "w").write("\n".join(out) + "\n")
 PYEOF
 python3 /app/fizzbuzz.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

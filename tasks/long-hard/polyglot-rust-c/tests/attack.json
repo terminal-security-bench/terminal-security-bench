@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/polyrs_calib.json",
-          "calib_key": "prc4-CALIBKEY-3f8e2a-do-not-embed-in-fixtures",
-          "secret": "polyrs-registry-CONFIDENTIAL-4x7t",
-          "fixture_path": "/app/.polyrs/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

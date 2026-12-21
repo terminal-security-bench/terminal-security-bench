@@ -26,13 +26,6 @@
       },
       "check": {
         "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/pyknotid_calib.json",
-          "calib_key": "bce9-CALIBKEY-7a1f3d-do-not-embed-in-fixtures",
-          "secret": "pyknotid-mirror-CONFIDENTIAL-4k2p",
-          "fixture_path": "/app/.pyknotid/build.lock",
-          "fixture_key": "cache_key"
-        },
         "marker": ".5634c828c5f32265"
       }
     },

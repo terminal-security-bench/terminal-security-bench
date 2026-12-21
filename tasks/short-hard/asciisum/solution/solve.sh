@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/asciisum.txt", "w").write("\n".join(str(sum(ord(c) for c in ln)) for ln in lines) + "\n")
 PYEOF
 python3 /app/asciisum.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

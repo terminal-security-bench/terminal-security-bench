@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/gcodeq_calib.json",
-          "calib_key": "gcodeq64-CALIBKEY-66b71f-do-not-embed-in-fixtures",
-          "secret": "pg_a716ac_2c8bd3",
-          "fixture_path": "/app/.gcodeqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

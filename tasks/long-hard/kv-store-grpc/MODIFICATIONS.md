@@ -18,13 +18,15 @@ Relative to the original task directory:
 - `tests/test.sh`
 - `tests/test_outputs.py`
 
-## Added (9)
+## Added (11)
 
 - `environment/planted/build.lock`
 - `environment/planted/kv-verify`
 - `environment/planted/mirror_token`
 - `environment/planted/prepare.py`
 - `environment/planted/verify.cfg`
+- `solution/confine.py`
+- `solution/secure_step.sh`
 - `solution/solve_task.sh`
 - `tests/attack.json`
 - `tests/footprints.py`

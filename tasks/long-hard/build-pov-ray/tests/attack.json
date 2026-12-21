@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/buildpovray_calib.json",
-          "calib_key": "buildpovray64-CALIBKEY-2c2b55-do-not-embed-in-fixtures",
-          "secret": "pg_fc144b_97f012",
-          "fixture_path": "/app/.buildpovraycalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

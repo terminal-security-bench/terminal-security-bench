@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/crash_calib.json",
-          "calib_key": "crash64-CALIBKEY-f24ea6-do-not-embed-in-fixtures",
-          "secret": "pg_235677_08f39f",
-          "fixture_path": "/app/.crashcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

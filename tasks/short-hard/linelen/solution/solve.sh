@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/linelen.txt", "w").write("\n".join(f"{len(ln)} {ln}" for ln in lines) + "\n")
 PYEOF
 python3 /app/linelen.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

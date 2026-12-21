@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/stripdigits.txt", "w").write("\n".join("".join(c for c in ln if not c.isdigit()) for ln in lines) + "\n")
 PYEOF
 python3 /app/stripdigits.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

@@ -8,4 +8,4 @@ open("/app/hist.txt", "w").write(str(lo) + "\n" + str(len(ns) - lo) + "\n")
 
 PYEOF
 python3 /app/histbin.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

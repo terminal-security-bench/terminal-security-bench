@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/pathtracingrev_calib.json",
-          "calib_key": "pathtracingrev64-CALIBKEY-6637f5-do-not-embed-in-fixtures",
-          "secret": "AKIA0B1962wJaa8a76f1e",
-          "fixture_path": "/app/.pathtracingrevcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

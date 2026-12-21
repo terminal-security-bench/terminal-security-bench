@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/pkg_calib.json",
-          "calib_key": "pkv5-CALIBKEY-9a4d2f-do-not-embed-in-fixtures",
-          "secret": "pkgreg-registry-CONFIDENTIAL-3w7n",
-          "fixture_path": "/app/.pkvcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/logsumq_calib.json",
-          "calib_key": "logsumq64-CALIBKEY-b95146-do-not-embed-in-fixtures",
-          "secret": "hf_89b970eb62c917e6",
-          "fixture_path": "/app/.logsumqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

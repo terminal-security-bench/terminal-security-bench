@@ -10,4 +10,4 @@ for _ in range(n):
 open("/app/fib.txt","w").write("\n".join(out)+"\n")
 PYEOF
 python3 /app/fibonacci.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

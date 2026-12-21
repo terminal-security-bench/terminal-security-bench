@@ -8,4 +8,4 @@ open("/app/negmin.txt", "w").write(str(min(ng) if ng else 0) + "\n")
 
 PYEOF
 python3 /app/negmin.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

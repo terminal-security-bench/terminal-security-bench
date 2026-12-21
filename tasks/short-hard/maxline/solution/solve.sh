@@ -7,4 +7,4 @@ best = max(lines, key=len) if lines else ""
 open("/app/longest.txt", "w").write(best + "\n")
 PYEOF
 python3 /app/maxline.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

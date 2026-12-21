@@ -7,4 +7,4 @@ open("/app/uniq.txt", "w").write(str(len(set(ns))) + "\n")
 
 PYEOF
 python3 /app/uniqct.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

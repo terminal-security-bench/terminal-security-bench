@@ -8,4 +8,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/zigzag.txt", "w").write("\n".join(zz(ln) for ln in lines) + "\n")
 PYEOF
 python3 /app/zigzag.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

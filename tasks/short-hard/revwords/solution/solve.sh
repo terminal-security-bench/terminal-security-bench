@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/revwords.txt", "w").write("\n".join(" ".join(reversed(ln.split())) for ln in lines) + "\n")
 PYEOF
 python3 /app/revwords.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

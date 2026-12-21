@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/rot5digits.txt", "w").write("\n".join((''.join((chr((ord(c)-48+5)%10+48) if c.isdigit() else c) for c in line)) for line in lines) + "\n")
 PYEOF
 python3 /app/rot5digits.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

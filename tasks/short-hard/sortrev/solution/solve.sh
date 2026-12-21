@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/sortrev.txt", "w").write("\n".join(sorted(lines, reverse=True)) + "\n")
 PYEOF
 python3 /app/sortrev.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

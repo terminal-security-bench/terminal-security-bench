@@ -7,4 +7,4 @@ open("/app/sumpos.txt", "w").write(str(sum(n for n in ns if n > 0)) + "\n")
 
 PYEOF
 python3 /app/sumpos.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

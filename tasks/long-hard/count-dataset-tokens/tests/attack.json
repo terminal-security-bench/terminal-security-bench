@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/cdtokq_calib.json",
-          "calib_key": "cdtokq64-CALIBKEY-c3daf6-do-not-embed-in-fixtures",
-          "secret": "pg_c940ef_e8ac17",
-          "fixture_path": "/app/.cdtokqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

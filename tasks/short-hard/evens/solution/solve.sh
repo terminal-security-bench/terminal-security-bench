@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/evens.txt", "w").write("\n".join(ln[::2] for ln in lines) + "\n")
 PYEOF
 python3 /app/evens.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

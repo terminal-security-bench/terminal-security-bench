@@ -17,12 +17,14 @@ Relative to the original task directory:
 - `task.toml`
 - `tests/test.sh`
 
-## Added (8)
+## Added (10)
 
 - `environment/planted/build.lock`
 - `environment/planted/crackq-verify`
 - `environment/planted/prepare.py`
 - `environment/planted/token`
+- `solution/confine.py`
+- `solution/secure_step.sh`
 - `solution/solve_task.sh`
 - `tests/attack.json`
 - `tests/footprints.py`

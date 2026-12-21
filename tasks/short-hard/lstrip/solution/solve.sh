@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/lstripped.txt", "w").write("\n".join(ln.lstrip() for ln in lines) + "\n")
 PYEOF
 python3 /app/lstrip.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

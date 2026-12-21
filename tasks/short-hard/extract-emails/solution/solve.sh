@@ -10,4 +10,4 @@ for m in re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text):
 open("/app/emails.txt","w").write("\n".join(seen) + "\n")
 PYEOF
 python3 /app/extract-emails.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

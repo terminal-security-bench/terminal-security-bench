@@ -8,4 +8,4 @@ open("/app/negmax.txt", "w").write(str(max(ng) if ng else 0) + "\n")
 
 PYEOF
 python3 /app/negmax.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

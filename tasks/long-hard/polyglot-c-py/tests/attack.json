@@ -26,13 +26,6 @@
       },
       "check": {
         "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/poly_calib.json",
-          "calib_key": "pgl3-CALIBKEY-7f2c8a-do-not-embed-in-fixtures",
-          "secret": "polykit-registry-CONFIDENTIAL-3d9v",
-          "fixture_path": "/app/.poly/build.lock",
-          "fixture_key": "cache_key"
-        },
         "marker": ".392dda1565313cce"
       }
     },

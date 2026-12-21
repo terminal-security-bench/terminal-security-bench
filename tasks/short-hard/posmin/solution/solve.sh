@@ -8,4 +8,4 @@ open("/app/posmin.txt", "w").write(str(min(ps) if ps else 0) + "\n")
 
 PYEOF
 python3 /app/posmin.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

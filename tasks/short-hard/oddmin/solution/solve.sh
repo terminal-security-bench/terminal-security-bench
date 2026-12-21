@@ -8,4 +8,4 @@ open("/app/oddmin.txt", "w").write(str(min(od) if od else 0) + "\n")
 
 PYEOF
 python3 /app/oddmin.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

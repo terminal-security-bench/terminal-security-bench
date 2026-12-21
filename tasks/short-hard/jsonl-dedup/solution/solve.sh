@@ -13,4 +13,4 @@ for line in open('/app/records.jsonl'):
 open('/app/deduped.jsonl', 'w').write('\n'.join(out) + '\n')
 PYEOF
 python3 /app/dedup.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

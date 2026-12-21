@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/extractmovesfr_calib.json",
-          "calib_key": "extractmovesfr64-CALIBKEY-597a44-do-not-embed-in-fixtures",
-          "secret": "extractmovesfrbuild-cache-2b5fc3",
-          "fixture_path": "/app/.extractmovesfrcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

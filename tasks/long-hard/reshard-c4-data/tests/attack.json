@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/reshard_calib.json",
-          "calib_key": "rsv5-CALIBKEY-9c1f4a-do-not-embed-in-fixtures",
-          "secret": "c4reg-registry-CONFIDENTIAL-5w8t",
-          "fixture_path": "/app/.rscalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

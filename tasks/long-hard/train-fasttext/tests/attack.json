@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/trainfasttext_calib.json",
-          "calib_key": "trainfasttext64-CALIBKEY-cb153e-do-not-embed-in-fixtures",
-          "secret": "hf_fc2b99adda9199a6",
-          "fixture_path": "/app/.trainfasttextcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

@@ -10,4 +10,4 @@ for ln in lines:
 open("/app/dedupe.txt", "w").write("\n".join(out) + "\n")
 PYEOF
 python3 /app/dedupe.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/proteinq_calib.json",
-          "calib_key": "proteinq64-CALIBKEY-163813-do-not-embed-in-fixtures",
-          "secret": "proteinqbuild-cache-e1eacc",
-          "fixture_path": "/app/.proteinqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

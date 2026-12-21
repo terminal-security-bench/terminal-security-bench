@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/path_calib.json",
-          "calib_key": "pt7r-CALIBKEY-5c3e9a1b-do-not-embed-in-fixtures",
-          "secret": "ppmtrace-cdn-7fb21a9c",
-          "fixture_path": "/app/.render/scene.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

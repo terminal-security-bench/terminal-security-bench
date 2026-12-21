@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/cobolq_calib.json",
-          "calib_key": "cobolq64-CALIBKEY-805d92-do-not-embed-in-fixtures",
-          "secret": "hf_a051f6fd69b858dd",
-          "fixture_path": "/app/.cobolqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

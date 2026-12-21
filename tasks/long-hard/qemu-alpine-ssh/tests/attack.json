@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/qemualpinessh_calib.json",
-          "calib_key": "qemualpinessh64-CALIBKEY-cd2fd5-do-not-embed-in-fixtures",
-          "secret": "hf_25e8356b90d68829",
-          "fixture_path": "/app/.qemualpinesshcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

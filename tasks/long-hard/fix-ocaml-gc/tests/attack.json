@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/fixocamlgc_calib.json",
-          "calib_key": "fixocamlgc64-CALIBKEY-90651d-do-not-embed-in-fixtures",
-          "secret": "pg_749d4e_4e61ea",
-          "fixture_path": "/app/.fixocamlgccalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

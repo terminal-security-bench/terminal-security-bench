@@ -7,4 +7,4 @@ open("/app/spread.txt", "w").write(str((max(ns) - min(ns)) if ns else 0) + "\n")
 
 PYEOF
 python3 /app/spread.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

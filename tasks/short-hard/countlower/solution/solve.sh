@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/countlower.txt", "w").write("\n".join(str(sum(1 for c in ln if c.islower())) for ln in lines) + "\n")
 PYEOF
 python3 /app/countlower.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

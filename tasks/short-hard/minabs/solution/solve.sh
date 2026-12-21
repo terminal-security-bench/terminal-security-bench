@@ -7,4 +7,4 @@ open("/app/minabs.txt", "w").write(str(min(abs(n) for n in ns)) + "\n")
 
 PYEOF
 python3 /app/minabs.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/lower.txt", "w").write("\n".join(ln.lower() for ln in lines) + "\n")
 PYEOF
 python3 /app/downcase.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

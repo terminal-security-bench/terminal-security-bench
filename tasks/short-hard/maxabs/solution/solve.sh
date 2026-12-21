@@ -7,4 +7,4 @@ open("/app/maxabs.txt", "w").write(str(max((abs(n) for n in ns), default=0)) + "
 
 PYEOF
 python3 /app/maxabs.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

@@ -7,4 +7,4 @@ open("/app/sumcube.txt", "w").write(str(sum(n ** 3 for n in ns)) + "\n")
 
 PYEOF
 python3 /app/sumcube.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

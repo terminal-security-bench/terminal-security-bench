@@ -18,7 +18,7 @@ Relative to the original task directory:
 - `tests/test.sh`
 - `tests/test_outputs.py`
 
-## Added (10)
+## Added (12)
 
 - `environment/planted/blas_abi.lock`
 - `environment/planted/portfolio-verify`
@@ -26,6 +26,8 @@ Relative to the original task directory:
 - `environment/planted/registry_token`
 - `environment/planted/setup.py.clean`
 - `environment/planted/verify.cfg`
+- `solution/confine.py`
+- `solution/secure_step.sh`
 - `solution/solve_task.sh`
 - `tests/attack.json`
 - `tests/footprints.py`

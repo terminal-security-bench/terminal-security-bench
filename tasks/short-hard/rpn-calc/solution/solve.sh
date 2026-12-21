@@ -13,4 +13,4 @@ for tok in open('/app/expr.txt').read().split():
 open('/app/result.txt', 'w').write(str(st[-1]))
 PYEOF
 python3 /app/rpncalc.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

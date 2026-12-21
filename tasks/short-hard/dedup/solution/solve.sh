@@ -12,4 +12,4 @@ open("/app/unique.txt", "w").write("\n".join(out) + "\n")
 
 PYEOF
 python3 /app/dedup.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

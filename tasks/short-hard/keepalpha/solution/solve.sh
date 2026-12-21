@@ -6,4 +6,4 @@ lines = open("/app/lines.txt").read().splitlines()
 open("/app/keepalpha.txt", "w").write("\n".join((''.join(c for c in line if c.isalpha())) for line in lines) + "\n")
 PYEOF
 python3 /app/keepalpha.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

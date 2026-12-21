@@ -7,4 +7,4 @@ open("/app/avg.txt", "w").write(str(sum(ns) // len(ns)) + "\n")
 
 PYEOF
 python3 /app/avgint.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

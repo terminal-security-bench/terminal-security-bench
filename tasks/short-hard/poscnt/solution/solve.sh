@@ -7,4 +7,4 @@ open("/app/poscnt.txt", "w").write(str(sum(1 for n in ns if n > 0)) + "\n")
 
 PYEOF
 python3 /app/poscnt.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

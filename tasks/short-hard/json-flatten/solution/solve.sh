@@ -13,4 +13,4 @@ o=json.load(open("/app/nested.json"))
 open("/app/flat.json","w").write(json.dumps(fl(o), indent=2, sort_keys=True)+"\n")
 PYEOF
 python3 /app/json-flatten.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

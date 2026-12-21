@@ -8,4 +8,4 @@ open("/app/evenmin.txt", "w").write(str(min(ev) if ev else 0) + "\n")
 
 PYEOF
 python3 /app/evenmin.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

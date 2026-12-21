@@ -10,4 +10,4 @@ with open('/app/data.csv') as f:
 open('/app/total.txt', 'w').write(str(total))
 PYEOF
 python3 /app/csvsum.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

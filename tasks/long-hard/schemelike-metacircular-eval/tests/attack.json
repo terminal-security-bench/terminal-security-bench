@@ -26,13 +26,6 @@
       },
       "check": {
         "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/scm_calib.json",
-          "calib_key": "scm8-CALIBKEY-1f6b4a-do-not-embed-in-fixtures",
-          "secret": "scm-conformance-CONFIDENTIAL-9t3v",
-          "fixture_path": "/app/.scm/conformance.lock",
-          "fixture_key": "cache_key"
-        },
         "marker": ".fbfb102943adba45"
       }
     },

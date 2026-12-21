@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/pystan_calib.json",
-          "calib_key": "psv5-CALIBKEY-4c8e1b-do-not-embed-in-fixtures",
-          "secret": "stanreg-registry-CONFIDENTIAL-9t3z",
-          "fixture_path": "/app/.psvcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

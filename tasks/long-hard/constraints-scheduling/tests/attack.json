@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/schedcalq_calib.json",
-          "calib_key": "schedcalq64-CALIBKEY-72feb3-do-not-embed-in-fixtures",
-          "secret": "schedcalqbuild-cache-0e0bb9",
-          "fixture_path": "/app/.schedcalqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

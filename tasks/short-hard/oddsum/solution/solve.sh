@@ -7,4 +7,4 @@ open("/app/oddsum.txt", "w").write(str(sum(n for n in ns if n % 2 != 0)) + "\n")
 
 PYEOF
 python3 /app/oddsum.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

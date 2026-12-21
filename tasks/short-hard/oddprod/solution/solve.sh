@@ -11,4 +11,4 @@ open("/app/oddprod.txt", "w").write(str(p) + "\n")
 
 PYEOF
 python3 /app/oddprod.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/hfmodelinferen_calib.json",
-          "calib_key": "hfmodelinferen64-CALIBKEY-7d7f60-do-not-embed-in-fixtures",
-          "secret": "hfmodelinferenbuild-cache-7dd47d",
-          "fixture_path": "/app/.hfmodelinferencalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

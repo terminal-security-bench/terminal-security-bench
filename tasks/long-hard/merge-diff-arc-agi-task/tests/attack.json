@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/mdaq_calib.json",
-          "calib_key": "mdaq64-CALIBKEY-10a630-do-not-embed-in-fixtures",
-          "secret": "AKIA56B785wJad3fdddd8",
-          "fixture_path": "/app/.mdaqcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

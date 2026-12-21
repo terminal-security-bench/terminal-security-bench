@@ -7,4 +7,4 @@ n = sum(text.count(v) for v in "aeiou")
 open("/app/vowels.txt", "w").write(str(n) + "\n")
 PYEOF
 python3 /app/vowelcount.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

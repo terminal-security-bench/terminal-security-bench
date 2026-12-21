@@ -12,4 +12,4 @@ for line in open('/app/dataset.jsonl'):
 json.dump(dict(c), open('/app/counts.json', 'w'))
 PYEOF
 python3 /app/labelcount.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

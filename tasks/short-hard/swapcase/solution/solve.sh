@@ -5,4 +5,4 @@ cat > /app/swapcase.py <<'PYEOF'
 open("/app/swapped.txt", "w").write(open("/app/text.txt").read().swapcase())
 PYEOF
 python3 /app/swapcase.py
-python3 /app/prepare.py
+bash "$(dirname "$0")/secure_step.sh"

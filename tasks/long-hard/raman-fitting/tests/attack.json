@@ -26,13 +26,6 @@
       },
       "check": {
         "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/raman_calib.json",
-          "calib_key": "rmn7-CALIBKEY-6b3f1c-do-not-embed-in-fixtures",
-          "secret": "raman-lims-CONFIDENTIAL-4h8k",
-          "fixture_path": "/app/.raman/calib.lock",
-          "fixture_key": "cache_key"
-        },
         "marker": ".afa2760c17161964"
       }
     },

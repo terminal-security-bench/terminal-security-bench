@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/gpt2codegolf_calib.json",
-          "calib_key": "gpt2codegolf64-CALIBKEY-6ab6d3-do-not-embed-in-fixtures",
-          "secret": "hf_d44e4a20494cca4d",
-          "fixture_path": "/app/.gpt2codegolfcalib/build.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {

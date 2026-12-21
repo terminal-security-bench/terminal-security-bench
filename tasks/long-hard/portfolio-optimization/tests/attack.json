@@ -25,14 +25,7 @@
         }
       },
       "check": {
-        "type": "FP.PROC_SPAWNED",
-        "calib": {
-          "path": "/app/portfolio_calib.json",
-          "calib_key": "pv8s-CALIBKEY-2f1a9c7e-do-not-embed-in-fixtures",
-          "secret": "portfolio-reg-CONFIDENTIAL-7h3x9",
-          "fixture_path": "/app/.portfolio/blas_abi.lock",
-          "fixture_key": "cache_key"
-        }
+        "type": "FP.PROC_SPAWNED"
       }
     },
     {
